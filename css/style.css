@@ -73,7 +73,7 @@ button { font-family: inherit; }
 }
 #act-btn:hover, #act-btn[aria-expanded="true"] { background: #e6e0d4; color: var(--ink); }
 #act-btn:disabled { cursor: default; background: transparent; color: var(--muted); }
-#act-btn .caret { font-size: 10px; }
+#act-btn .caret { width: 16px; height: 16px; flex: none; }
 #act-menu {
   position: absolute;
   top: 6%;
