@@ -6,7 +6,7 @@
 // bench unit has none, the dropped unit's own targets are checked. No
 // match means the dropped unit replaces the bench unit.
 import { stage, DCAS9_DX, DNA_START, DNA_END, benchScale } from './components.js';
-import { ART } from './art.js';
+import { ART, DNA_TARGET, setBubble } from './art.js';
 import { anim, ease, lerp, clamp, sleep, tween } from './util.js';
 
 const P = (x, y = 0) => ({ x, y });
@@ -88,11 +88,16 @@ async function puff(pos, text) {
 }
 
 // Open the DNA rungs around stage-x `sx` (null closes them again).
+// Stage-x (fraction of stage width) -> x in the DNA's svg units.
+function dnaSvgX(u, sx) {
+  const r = u.el('dna').getBoundingClientRect();
+  const s = stage.getBoundingClientRect();
+  return ((s.left + sx * s.width - r.left) / r.width) * 320;
+}
+
 function dnaOpen(u, sx) {
   const el = u.el('dna');
-  const r = el.getBoundingClientRect();
-  const s = stage.getBoundingClientRect();
-  const svgX = sx == null ? null : ((s.left + sx * s.width - r.left) / r.width) * 320;
+  const svgX = sx == null ? null : dnaSvgX(u, sx);
   el.querySelectorAll('.rung').forEach((rung) => {
     const open = svgX != null && Math.abs(Number(rung.dataset.x) - svgX) < 26;
     rung.style.opacity = open ? 0.08 : 1;
@@ -247,12 +252,28 @@ export const REACTIONS = {
   async bind(g, { mover, bench }) {
     const { base: dna, helper: c } = await roles(g, mover, bench, 'dna');
     const at = (x) => dna.toStage(P(x));
-    await c.moveTo(at(0.34), dna.scale, 420, ease.out);
-    await c.moveTo(at(0.16), dna.scale, 700);
-    await wobble(c);
-    await c.moveTo(at(0.02), dna.scale, 600);
-    await wobble(c);
-    await c.moveTo(at(DCAS9_DX), dna.scale, 500, ease.out);
+    const svg = dna.el('dna').querySelector('svg');
+    // dCas9 slides behind the DNA; wherever it sits, the strands unzip a
+    // little so the guide can check for a match.
+    c.setZ(dna.z - 1);
+    const scan = async (x, ms, easing) => {
+      let on = true;
+      const follow = () => {
+        if (!on) return;
+        setBubble(svg, dnaSvgX(dna, c.pos.x), { hw: 30 });
+        requestAnimationFrame(follow);
+      };
+      requestAnimationFrame(follow);
+      await c.moveTo(at(x), dna.scale, ms, easing);
+      on = false;
+      setBubble(svg, dnaSvgX(dna, c.pos.x), { hw: 30 });
+    };
+    await c.moveTo(at(0.36), dna.scale, 420, ease.out);
+    await scan(0.2, 700);
+    await wobble(c); // no match here
+    await scan(DCAS9_DX, 700, ease.out);
+    // Match: the bubble opens fully and the guide pairs with the DNA.
+    setBubble(svg, (DNA_TARGET[0] + DNA_TARGET[1]) / 2, { hw: 40, guide: true });
     g.discard(c);
     dna.setType('dna_dcas9');
     await squash(dna, 'dcas9');
@@ -262,7 +283,7 @@ export const REACTIONS = {
   async block(g, { mover, bench }) {
     const { base: dna, helper: pol } = await roles(g, mover, bench, 'dna_dcas9');
     const start = dna.toStage(P(DNA_START));
-    const stop = dna.toStage(P(DCAS9_DX - 0.15));
+    const stop = dna.toStage(P(DCAS9_DX - 0.21));
     await pol.moveTo(start, dna.scale, 320, ease.out);
     await squash(pol);
     await tween(1000, (t) => {

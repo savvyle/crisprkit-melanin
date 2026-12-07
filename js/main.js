@@ -110,14 +110,15 @@ async function react(rid, mover, bench) {
     game.done.add(rid);
     await sleep(250);
     await ask(quiz);
+    if (act.predict?.after === rid) await predict(act.predict);
   }
   for (const p of products) await game.takeBench(p);
 
   if (rid === act.finish && game.done.has(rid) && !game.finished) {
     game.finished = true;
-    if (act.finalQuiz) {
+    if (act.predict) {
       await sleep(200);
-      await ask(act.finalQuiz);
+      await recheck(act.predict);
     }
     endAct();
     return;
@@ -125,15 +126,30 @@ async function react(rid, mover, bench) {
   game.busy = false;
 }
 
+function note(entry) {
+  notebook.add({ actId: game.act.id, actTitle: `Act ${game.actIndex + 1} · ${game.act.title}`, ...entry });
+}
+
 async function ask(quiz) {
   await askQuiz(quiz);
-  notebook.add({
-    actId: game.act.id,
-    actTitle: `Act ${game.actIndex + 1} · ${game.act.title}`,
-    use: quiz.note?.use,
-    make: quiz.note?.make,
-    text: quiz.note?.text || quiz.correct, // note.text: optional fuller sentence for the notebook
-  });
+  // note.text: optional fuller sentence for the notebook
+  note({ use: quiz.note?.use, make: quiz.note?.make, text: quiz.note?.text || quiz.correct });
+}
+
+// First time round: ungraded. Any answer moves on, and it's kept.
+async function predict(quiz) {
+  await sleep(200);
+  game.prediction = await askQuiz({ ...quiz, ungraded: true });
+  note({ text: `My prediction: ${game.prediction}` });
+}
+
+// Second time round: graded, with the earlier prediction shown.
+async function recheck(quiz) {
+  const first = await askQuiz({ ...quiz, previous: game.prediction });
+  const verdict = game.prediction === quiz.correct ? 'My prediction was right.'
+    : first === game.prediction ? 'I kept my prediction at first, then found the answer.'
+      : 'I changed my mind after seeing it happen.';
+  note({ use: quiz.note?.use, make: quiz.note?.make, text: `${quiz.correct} ${verdict}` });
 }
 
 // ---------- acts ----------

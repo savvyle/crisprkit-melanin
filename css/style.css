@@ -113,6 +113,8 @@ button { font-family: inherit; }
 .piece.active .body { filter: drop-shadow(0 0 8px rgba(242, 160, 60, .6)); } /* steady glow, no flashing */
 .cargo { opacity: 0; transition: opacity .4s; }
 .loaded .cargo { opacity: 1; }
+/* Once bound, the guide is drawn inside the DNA bubble instead. */
+.loaded.on-dna .cargo { opacity: 0; }
 
 /* little effects */
 .puff {
@@ -176,11 +178,12 @@ button { font-family: inherit; }
 }
 .quiz { display: flex; flex-direction: column; width: 100%; padding: 12px 14px 12px; min-height: 0; }
 /* Hide 5s: on every pop-up */
-.card { position: relative; }
-.card > .peek {
-  position: absolute;
-  top: 14px;
-  right: 14px;
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.card-head .eyebrow { margin: 0; }
+.quiz-sub { margin: -2px 0 10px; font-size: 14px; color: #6b6156; }
+.quiz-sub b { color: #3d342b; font-weight: 600; }
+.peek {
+  flex: none;
   border: none;
   background: #efe9de;
   color: var(--ink);
@@ -194,7 +197,6 @@ button { font-family: inherit; }
 #overlay .card { transition: opacity .25s ease, transform .25s ease; }
 #overlay.peeking { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; pointer-events: none; }
 #overlay.peeking .card { opacity: 0; transform: translateY(-8px); pointer-events: none; }
-.quiz .eyebrow { margin-bottom: 4px; }
 .quiz h2 { font-size: 17px !important; line-height: 1.25; margin: 0 0 8px !important; }
 .quiz .options { gap: 6px; }
 .quiz .option { padding: 7px 12px; font-size: 14px; }

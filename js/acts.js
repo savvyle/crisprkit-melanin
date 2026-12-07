@@ -71,39 +71,33 @@ export const ACTS = [
     },
     finish: 'block',
     quizzes: {
-      load: {
-        question: 'What is the gRNA\'s job?',
-        correct: 'The gRNA guides dCas9 to a matching DNA sequence.',
-        wrong: [
-          'The gRNA cuts the DNA.',
-          'The gRNA is read by the ribosome to make tyrosinase.',
-          'The gRNA turns tyrosine into melanin.',
-        ],
-        note: { use: ['grna', 'dcas9'], make: ['dcas9+'] },
-      },
       bind: {
         question: 'What did dCas9 just do to the gene?',
-        correct: 'dCas9 found its matching sequence and held on, without cutting the DNA.',
+        correct: 'dCas9 found its matching sequence and held on.',
         wrong: [
           'dCas9 cut the tyrosinase gene in half.',
           'dCas9 copied the gene into mRNA.',
           'dCas9 deleted the tyrosinase gene.',
         ],
-        note: { use: ['dcas9+', 'dna'] },
+        note: { use: ['dcas9+', 'dna'], text: 'dCas9 found its matching sequence and held on.' },
       },
       block: {
         question: 'Why was no mRNA made this time?',
         correct: 'dCas9 blocked RNA polymerase from moving along the gene.',
         wrong: [
-          'RNA polymerase needed copper first.',
+          'dCas9 was in in the way.',
           'The gene was cut, so there was nothing to copy.',
-          'The ribosome was in the way.',
+          'Ribosome was in the way.',
         ],
-        note: { use: ['polymerase', 'dcas9+'], make: ['mrna!x'] },
+        note: { use: ['polymerase', 'dcas9+'], make: ['mrna!x'], text: 'dCas9 blocked RNA polymerase from moving along the gene.' },
       },
     },
-    finalQuiz: {
-      question: 'Predict: what happens to melanin production now?',
+    // Asked twice: once as an ungraded prediction right after dCas9 binds
+    // (any answer moves on), then again, graded, after the block, so the
+    // player can see whether they changed their mind.
+    predict: {
+      after: 'bind',
+      question: 'What happens to melanin production now?',
       correct: 'No melanin is made: no mRNA means no tyrosinase enzyme.',
       wrong: [
         'More melanin is made, because dCas9 speeds up the gene.',

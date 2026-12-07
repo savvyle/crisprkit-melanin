@@ -15,8 +15,18 @@ export function openModal(html, { top = false } = {}) {
   overlay.classList.toggle('top', top);
   const card = document.createElement('div');
   card.className = 'card';
-  card.innerHTML = `<button class="peek" type="button">Hide ${HIDE_SECONDS}s</button>${html}`;
-  card.querySelector('.peek').addEventListener('click', peek);
+  card.innerHTML = html;
+  // Put "Hide 5s" on the same row as the card's eyebrow line, so it never
+  // sits on top of the question text.
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'peek';
+  btn.textContent = `Hide ${HIDE_SECONDS}s`;
+  btn.addEventListener('click', peek);
+  const head = document.createElement('div');
+  head.className = 'card-head';
+  const eyebrow = card.querySelector('.eyebrow');
+  if (eyebrow) { eyebrow.replaceWith(head); head.append(eyebrow, btn); } else { head.append(btn); card.prepend(head); }
   overlay.appendChild(card);
   overlay.hidden = false;
   return card;

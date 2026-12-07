@@ -4,10 +4,55 @@ const f = (n) => n.toFixed(1);
 const helixY = (x) => 40 + 24 * Math.sin((x / 80) * Math.PI * 2);
 
 // Rungs in this x-range (svg units) are the dCas9 target sequence.
-export const DNA_TARGET = [110, 152];
+export const DNA_TARGET = [140, 180];
+
+// Unwind the DNA around svg-x `cx` (null winds it back up). The two strands
+// pull apart into a bubble, with unpaired bases showing; with `guide` the
+// gRNA lies along the bottom strand, paired to it.
+export function setBubble(svg, cx, { hw = 40, guide = false } = {}) {
+  const bubble = svg.querySelector('.bubble');
+  const clipL = svg.querySelector('.clip-l');
+  const clipR = svg.querySelector('.clip-r');
+  if (cx == null) {
+    bubble.style.display = 'none';
+    clipL.setAttribute('width', 340);
+    clipR.setAttribute('x', 330);
+    clipR.setAttribute('width', 0);
+    return;
+  }
+  // Snap the ends to points where the two strands cross (y = 40), so both
+  // strands peel apart cleanly.
+  const x0 = Math.max(0, Math.floor((cx - hw) / 40) * 40);
+  const x1 = Math.min(320, Math.ceil((cx + hw) / 40) * 40);
+  clipL.setAttribute('width', x0 + 10);
+  clipR.setAttribute('x', x1);
+  clipR.setAttribute('width', 330 - x1);
+
+  const top = 4;
+  const bot = 76;
+  const strand = (y) => `M${x0} 40 C${x0 + 14} 40 ${x0 + 8} ${y} ${x0 + 24} ${y} L${x1 - 24} ${y} C${x1 - 8} ${y} ${x1 - 14} 40 ${x1} 40`;
+  svg.querySelector('.b-top').setAttribute('d', strand(top));
+  svg.querySelector('.b-bot').setAttribute('d', strand(bot));
+  let ticks = '';
+  for (let x = x0 + 26; x <= x1 - 26; x += 10) {
+    ticks += `<line x1="${x}" y1="${top}" x2="${x}" y2="${top + 11}"/><line x1="${x}" y1="${bot}" x2="${x}" y2="${bot - 11}"/>`;
+  }
+  svg.querySelector('.b-ticks').innerHTML = ticks;
+  let g = '';
+  if (guide) {
+    const gy = bot - 22;
+    for (let x = x0 + 26; x <= x1 - 26; x += 10) g += `<line x1="${x}" y1="${gy}" x2="${x}" y2="${bot - 11}" stroke-width="3"/>`;
+    g += `<path d="M${x0 + 22} ${gy} H${x1 - 22}" stroke-width="5"/>`;
+  }
+  svg.querySelector('.b-guide').innerHTML = g;
+  bubble.style.display = '';
+}
 
 export const ART = {
+  // The helix is drawn through a clip window, so a stretch of it can be
+  // swapped for an unwound "bubble" (see setBubble).
   dna() {
+    const id = `dna-clip-${++uid}`;
     let a = '';
     let b = '';
     let rungs = '';
@@ -22,9 +67,21 @@ export const ART = {
       rungs += `<line class="rung${target}" data-x="${x}" x1="${x}" y1="${f(y)}" x2="${x}" y2="${f(80 - y)}"/>`;
     }
     return `<svg class="art dna" viewBox="0 0 320 80">
-      <g stroke="#b9d3f1" stroke-width="3.5" stroke-linecap="round">${rungs}</g>
-      <polyline points="${b}" fill="none" stroke="#a9c9ee" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-      <polyline points="${a}" fill="none" stroke="#6f9fd8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <defs><clipPath id="${id}">
+        <rect class="clip-l" x="-10" y="-20" width="340" height="120"/>
+        <rect class="clip-r" x="330" y="-20" width="0" height="120"/>
+      </clipPath></defs>
+      <g clip-path="url(#${id})">
+        <g stroke="#b9d3f1" stroke-width="3.5" stroke-linecap="round">${rungs}</g>
+        <polyline points="${b}" fill="none" stroke="#a9c9ee" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="${a}" fill="none" stroke="#6f9fd8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g class="bubble" style="display:none" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <g class="b-ticks" stroke="#b9d3f1" stroke-width="3"></g>
+        <path class="b-bot" stroke="#a9c9ee" stroke-width="7"/>
+        <path class="b-top" stroke="#6f9fd8" stroke-width="7"/>
+        <g class="b-guide" stroke="#8fb8e6"></g>
+      </g>
     </svg>`;
   },
 

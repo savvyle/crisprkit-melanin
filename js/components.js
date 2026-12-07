@@ -2,7 +2,7 @@
 // (e.g. the enzyme with copper in it, or the gene with dCas9 on it).
 // Positions are fractions of the stage; member offsets and widths are in
 // "W units" (fractions of the stage width) at scale 1.
-import { ART, DNA_TARGET } from './art.js';
+import { ART, DNA_TARGET, setBubble } from './art.js';
 import { tween, ease, lerp } from './util.js';
 
 export const stage = document.getElementById('stage');
@@ -27,7 +27,9 @@ export const TYPES = {
   dna_dcas9: {
     label: 'tyrosinase gene + dCas9',
     desc: 'The tyrosinase gene with dCas9 holding on to it.',
-    members: [{ kind: 'dna', w: 0.88, cls: 'bound' }, { kind: 'dcas9', dx: DCAS9_DX, w: 0.17, cls: 'loaded' }],
+    // dCas9 is bigger than the DNA and sits behind it (zo: -1), so the
+    // unwound strands show on top of it.
+    members: [{ kind: 'dna', w: 0.88, cls: 'bound' }, { kind: 'dcas9', dx: DCAS9_DX, w: 0.3, cls: 'loaded on-dna', zo: -1 }],
   },
   polymerase: {
     label: 'RNA polymerase',
@@ -77,12 +79,12 @@ export const TYPES = {
   dcas9: {
     label: 'dCas9',
     desc: 'A protein that binds to DNA with the help of a guide RNA.',
-    members: [{ kind: 'dcas9', w: 0.17 }],
+    members: [{ kind: 'dcas9', w: 0.3 }],
   },
   dcas9_grna: {
     label: 'dCas9 + gRNA',
     desc: 'dCas9 carrying a guide. It binds a specific region of DNA.',
-    members: [{ kind: 'dcas9', w: 0.17, cls: 'loaded' }],
+    members: [{ kind: 'dcas9', w: 0.3, cls: 'loaded' }],
   },
 };
 
@@ -157,10 +159,16 @@ export class Unit {
         stage.appendChild(el);
       }
       el.className = `piece piece-${m.kind} ${m.cls || ''}`;
-      next.push({ kind: m.kind, dx: m.dx || 0, dy: m.dy || 0, w: m.w, el });
+      next.push({ kind: m.kind, dx: m.dx || 0, dy: m.dy || 0, w: m.w, zo: m.zo || 0, el });
     }
     old.forEach((o) => o.el.remove());
     this.members = next;
+    // DNA held by dCas9 stays unwound around the target, with the gRNA paired.
+    const dna = next.find((m) => m.kind === 'dna');
+    if (dna) {
+      const cx = type === 'dna_dcas9' ? (DNA_TARGET[0] + DNA_TARGET[1]) / 2 : null;
+      setBubble(dna.el.querySelector('svg'), cx, { hw: 40, guide: true });
+    }
     this.bbox = bboxOf(type);
     this.labelEl.textContent = TYPES[type].label;
     this.setZ(this.z);
@@ -243,7 +251,7 @@ export class Unit {
 
   setZ(z) {
     this.z = z;
-    this.members.forEach((m) => { m.el.style.zIndex = z; });
+    this.members.forEach((m) => { m.el.style.zIndex = z + m.zo; });
     this.labelEl.style.zIndex = z;
   }
 
