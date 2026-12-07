@@ -15,6 +15,7 @@ import { findSnap, REACTIONS } from './reactions.js';
 
 const benchEl = document.getElementById('bench');
 const benchHint = document.getElementById('bench-hint');
+const benchDesc = document.getElementById('bench-desc');
 const overlay = document.getElementById('overlay');
 const actLabel = document.getElementById('act-label');
 
@@ -25,7 +26,13 @@ const game = {
   units: [],
   _bench: null,
   get bench() { return this._bench; },
-  set bench(u) { this._bench = u; benchHint.classList.toggle('off', !!u || !!this.act?.empty); },
+  set bench(u) {
+    this._bench = u;
+    benchHint.classList.toggle('off', !!u || !!this.act?.empty);
+    // What's on the workspace is described along the bottom (desc may use <b>).
+    if (u) benchDesc.innerHTML = u.def.desc;
+    benchDesc.classList.toggle('off', !u);
+  },
   _busy: true,
   get busy() { return this._busy; },
   set busy(v) { this._busy = v; refreshTools(); },
@@ -136,6 +143,7 @@ async function react(rid, mover, bench) {
     if (act.predict?.after === rid) await predict(act.predict);
   }
   for (const p of products) await game.takeBench(p);
+  game.bench = game.bench; // refresh the description (the bench thing may have changed type)
 
   if (act.failOn === rid) {
     await sleep(300);
@@ -189,8 +197,8 @@ async function recheck(quiz) {
 // ---------- hints ----------
 // After 10s with nothing happening, or 5 drops that don't connect, the two
 // things that go together next start to glow. A real reaction clears it.
-const IDLE_MS = 10000;
-const MISSES = 5;
+const IDLE_MS = 15000;
+const MISSES = 3;
 let lastActive = Date.now();
 let misses = 0;
 let hinted = [];

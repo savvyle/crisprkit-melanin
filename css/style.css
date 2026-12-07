@@ -138,6 +138,23 @@ button { font-family: inherit; }
 }
 #bench-hint.off { opacity: 0; }
 
+/* Description of whatever is on the workspace, along the bottom. */
+#bench-desc {
+  position: absolute;
+  left: 13%;
+  right: 13%;
+  bottom: 62px;
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+  pointer-events: none;
+  transition: opacity .25s;
+}
+#bench-desc b { color: var(--red); }
+#bench-desc.off { opacity: 0; }
+
 /* The two things that go together next (after 10s idle or 5 misses). */
 .piece.hinted .body { animation: hintGlow 1.3s ease-in-out infinite; }
 @keyframes hintGlow {
