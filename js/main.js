@@ -14,6 +14,8 @@ import { ACTS } from './acts.js';
 import { findSnap, REACTIONS } from './reactions.js';
 
 const benchEl = document.getElementById('bench');
+const benchHint = document.getElementById('bench-hint');
+const overlay = document.getElementById('overlay');
 const actLabel = document.getElementById('act-label');
 
 const family = (t) => (t.startsWith('enzyme') ? 'enzyme' : t);
@@ -21,7 +23,9 @@ const family = (t) => (t.startsWith('enzyme') ? 'enzyme' : t);
 const game = {
   actIndex: 0,
   units: [],
-  bench: null,
+  _bench: null,
+  get bench() { return this._bench; },
+  set bench(u) { this._bench = u; benchHint.classList.toggle('off', !!u || !!this.act?.empty); },
   _busy: true,
   get busy() { return this._busy; },
   set busy(v) { this._busy = v; refreshTools(); },
@@ -100,6 +104,7 @@ function benchDrop(u, pt) {
     return;
   }
   // Nothing fits: the new unit takes the bench, the old one goes back to the tray.
+  miss();
   game.bench = u;
   cur.goHome(500);
   u.toBench();
@@ -107,6 +112,8 @@ function benchDrop(u, pt) {
 
 async function react(rid, mover, bench) {
   game.history.push(snapshot(mover, bench));
+  if (rid === 'nothing') miss();
+  else resetHints();
   game.busy = true;
   tip.hide();
 
@@ -119,6 +126,7 @@ async function react(rid, mover, bench) {
   const products = (await REACTIONS[rid](game, { mover, bench })) || [];
   game.reacting = false;
   refreshActMenu();
+  lastActive = Date.now();
 
   const quiz = act.quizzes[rid];
   if (quiz && !game.done.has(rid)) {
@@ -178,6 +186,53 @@ async function recheck(quiz) {
   note({ use: quiz.note?.use, make: quiz.note?.make, text: `${quiz.correct} ${verdict}` });
 }
 
+// ---------- hints ----------
+// After 10s with nothing happening, or 5 drops that don't connect, the two
+// things that go together next start to glow. A real reaction clears it.
+const IDLE_MS = 10000;
+const MISSES = 5;
+let lastActive = Date.now();
+let misses = 0;
+let hinted = [];
+
+// The latest step in the act whose two parts are both on the table.
+function nextPair() {
+  for (const pair of [...(game.act.steps || [])].reverse()) {
+    const units = pair.map((t) => game.find(t));
+    if (units.every(Boolean) && units[0] !== units[1]) return units;
+  }
+  return null;
+}
+
+function showHint() {
+  if (hinted.length) return;
+  hinted = nextPair() || [];
+  hinted.forEach((u) => u.addClass('hinted'));
+}
+
+function clearHint() {
+  hinted.forEach((u) => { if (game.units.includes(u)) u.removeClass('hinted'); });
+  hinted = [];
+}
+
+function resetHints() {
+  clearHint();
+  misses = 0;
+  lastActive = Date.now();
+}
+
+function miss() {
+  misses += 1;
+  if (misses >= MISSES) showHint();
+}
+
+document.addEventListener('pointerdown', () => { lastActive = Date.now(); });
+setInterval(() => {
+  const quiet = !game.busy && overlay.hidden && !notebook.isOpen() && !game.finished && !game.act.empty;
+  if (!quiet) { lastActive = Date.now(); return; }
+  if (Date.now() - lastActive >= IDLE_MS) showHint();
+}, 500);
+
 // ---------- undo / restart (Act 2) ----------
 const tools = document.getElementById('act-tools');
 const undoBtn = tools.querySelector('[data-undo]');
@@ -205,6 +260,7 @@ function snapshot(mover, bench) {
 }
 
 function clearTable() {
+  clearHint();
   tip.hide();
   game.units.forEach((u) => u.remove());
   game.units = [];
@@ -216,6 +272,7 @@ function undo() {
   const s = game.history.pop();
   if (!s || game.busy) return;
   clearTable();
+  resetHints();
   for (const d of s.units) {
     const u = game.makeUnit(d.type);
     u.home = d.home;
@@ -306,6 +363,7 @@ function goToAct(i) {
 function loadAct(i, { intro = true } = {}) {
   game.actIndex = i;
   game.history = [];
+  resetHints();
   game.tried = 0; // times something was brought to the bound gene
   game.failed = false;
   game.prediction = null;

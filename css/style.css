@@ -124,6 +124,26 @@ button { font-family: inherit; }
   bottom: 1.5%;
   border-radius: 24px;
 }
+/* Shown while the workspace is empty. */
+#bench-hint {
+  margin: 0;
+  padding: 18px 12% 0;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--muted);
+  pointer-events: none;
+  transition: opacity .25s;
+}
+#bench-hint.off { opacity: 0; }
+
+/* The two things that go together next (after 10s idle or 5 misses). */
+.piece.hinted .body { animation: hintGlow 1.3s ease-in-out infinite; }
+@keyframes hintGlow {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(255, 180, 40, .7)) drop-shadow(0 0 2px rgba(255, 180, 40, .9)); transform: scale(1); }
+  50% { filter: drop-shadow(0 0 14px rgba(255, 170, 30, 1)) drop-shadow(0 0 4px rgba(255, 170, 30, 1)); transform: scale(1.08); }
+}
 
 /* ---------- pieces ---------- */
 .piece { position: absolute; transform: translate(-50%, -50%); z-index: 10; cursor: grab; touch-action: none; }
@@ -291,7 +311,8 @@ button { font-family: inherit; }
   animation: fadeUp .18s ease;
 }
 #tip[hidden] { display: none; }
-#tip b { display: block; font-size: 13px; margin-bottom: 2px; color: #f6c9a8; }
+#tip .tip-title { display: block; font-size: 13px; font-weight: 700; margin-bottom: 2px; color: #f6c9a8; }
+#tip span b { font-weight: 800; } /* <b>…</b> inside a description */
 
 .card {
   width: min(88%, 400px);

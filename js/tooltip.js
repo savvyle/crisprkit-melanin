@@ -22,7 +22,8 @@ export const tip = {
     clearTimeout(hoverTimer);
     if (!u.members.length) return;
     current = u;
-    tipEl.innerHTML = `<b>${u.def.label}</b><span>${u.def.desc}</span>`;
+    // desc may use <b>…</b> to bold words.
+    tipEl.innerHTML = `<span class="tip-title">${u.def.label}</span><span>${u.def.desc}</span>`;
     tipEl.hidden = false;
     position(u);
   },

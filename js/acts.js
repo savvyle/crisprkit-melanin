@@ -14,6 +14,8 @@ export const ACTS = [
       mrna: [0, 2], enzyme: [1, 2], enzyme_active: [1, 2], melanin: [2, 2],
     },
     finish: 'catalyze',
+    // What goes with what, in order (used to highlight the next pair).
+    steps: [['dna', 'polymerase'], ['mrna', 'ribosome'], ['enzyme', 'cu'], ['enzyme_active', 'tyrosine']],
     quizzes: {
       transcribe: {
         question: 'What did RNA polymerase do?',
@@ -73,6 +75,7 @@ export const ACTS = [
       melanin: [1, 3],
     },
     finish: 'block',
+    steps: [['dcas9', 'grna'], ['dcas9_grna', 'dna'], ['dna_dcas9', 'polymerase']],
     tries: 3, // ...and things brought to the bound gene 3 times (repeats count) before it ends
     failOn: 'catalyze', // making melanin here means the gene wasn't blocked
     tools: true, // show Undo / Restart
