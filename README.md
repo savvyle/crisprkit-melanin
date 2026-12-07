@@ -17,8 +17,13 @@ Then open http://localhost:8000.
 ## Where things live
 
 `js/main.js`: start page and roles, workspace rules (connect, swap, bump), check-ins → notebook, hints, Undo/Restart, act menu, act cards.
+
 `js/acts.js`: what each act starts with, where things live in storage, the order of steps, check-ins, the prediction, and notebook entries.
+
 `js/components.js`: every unit type (its pieces, label, description) and how units are laid out and moved.
+
 `js/reactions.js`: snap targets (what connects to what) and the animation for each reaction.
+
 `js/art.js`: SVG art for every piece.
+
 `js/notebook.js`, `js/quiz.js`, `js/tooltip.js`, `js/drag.js`: the notebook, the quiz pop-up, descriptions, and dragging.
