@@ -11,7 +11,7 @@ import { openModal, closeModal } from './modal.js';
 import { notebook } from './notebook.js';
 import { tip } from './tooltip.js';
 import { ACTS } from './acts.js';
-import { findSnap, REACTIONS, pop } from './reactions.js';
+import { findSnap, REACTIONS } from './reactions.js';
 
 const benchEl = document.getElementById('bench');
 const hintEl = document.getElementById('hint');
@@ -53,20 +53,20 @@ const game = {
     await u.toBench(resettle ? 250 : 450);
   },
 
-  // A newly made thing goes to its spot in the tray (or joins one already there).
-  async storeProduct(u) {
-    const other = this.units.find((x) => x !== u && family(x.type) === family(u.type));
-    if (other) {
-      u.at = null;
-      await u.moveTo(other.pos, other.scale, 650);
-      await u.fade(0, 200);
-      this.discard(u);
-      if (u.type === 'melanin') other.setCount(other.count + u.count);
-      await pop(other);
-      return;
+  // After a reaction, the new thing takes the bench and what was on the bench
+  // goes back to storage. If an older copy of the new thing is already in
+  // storage, it's folded into the new one.
+  async takeBench(u) {
+    const old = this.bench;
+    const twin = this.units.find((x) => x !== u && x !== old && family(x.type) === family(u.type));
+    if (twin) {
+      if (u.type === 'melanin') u.setCount(u.count + twin.count);
+      await twin.fade(0, 200);
+      this.discard(twin);
     }
     u.home = this.homeFor(u.type);
-    await u.goHome(650);
+    this.bench = u;
+    await Promise.all([old && old !== u ? old.goHome(600) : null, u.toBench(600)]);
     u.showLabel(true);
   },
 };
@@ -120,7 +120,7 @@ async function react(rid, mover, bench) {
     await sleep(250);
     await ask(quiz);
   }
-  await Promise.all(products.map((p) => game.storeProduct(p)));
+  for (const p of products) await game.takeBench(p);
 
   if (rid === act.finish && game.done.has(rid) && !game.finished) {
     game.finished = true;
@@ -142,7 +142,7 @@ async function ask(quiz) {
     actTitle: `Act ${game.actIndex + 1} · ${game.act.title}`,
     use: quiz.note?.use,
     make: quiz.note?.make,
-    text: quiz.correct,
+    text: quiz.note?.text || quiz.correct, // note.text: optional fuller sentence for the notebook
   });
 }
 

@@ -136,7 +136,7 @@ export const REACTIONS = {
     const m = g.makeUnit('mrna');
     m.at = null;
     m.scale = dna.scale;
-    m.pos = dna.toStage(P(0, 0.2));
+    m.pos = dna.toStage(P(0, 0.34)); // clear gap below the gene and its label
     m.setZ(9);
     m.showLabel(false);
     m.place();
@@ -154,7 +154,7 @@ export const REACTIONS = {
     dnaOpen(dna, null);
     m.showLabel(true);
     await helperHome(pol);
-    return [m]; // stays on the bench during the quiz, then goes to the tray
+    return [m]; // after the quiz it takes the bench and the gene goes to storage
   },
 
   // The ribosome rolls along the mRNA, a chain grows, and it folds into tyrosinase.
@@ -168,7 +168,7 @@ export const REACTIONS = {
     const e = g.makeUnit('enzyme');
     e.at = null;
     e.scale = benchScale('enzyme') * 0.85;
-    e.pos = m.toStage(P(0, 0.2));
+    e.pos = m.toStage(P(0, 0.34));
     e.setZ(9);
     e.showLabel(false);
     e.place();
@@ -220,7 +220,7 @@ export const REACTIONS = {
     const pile = g.makeUnit('melanin');
     pile.at = null;
     pile.scale = enz.scale;
-    pile.pos = enz.toStage(P(0.3, 0.02));
+    pile.pos = enz.toStage(P(0, 0.34));
     pile.setZ(9);
     pile.place();
     for (let i = 0; i < 3; i++) {
