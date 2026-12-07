@@ -511,6 +511,24 @@ button { font-family: inherit; }
   margin: 18px 0 6px;
 }
 /* Space and a divider between acts. */
+.nb-act {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.nb-caret { flex: none; width: 16px; height: 16px; margin-top: 3px; transition: transform .2s; }
+.collapsed .nb-caret { transform: rotate(-90deg); }
+.nb-body section.collapsed ol { display: none; }
 .nb-body section + section { margin-top: 30px; padding-top: 8px; border-top: 2px solid #ece3d2; }
 .nb-body ol { margin: 0; padding: 0; list-style: none; counter-reset: step; }
 .nb-body li { counter-increment: step; position: relative; padding: 8px 0 12px; }

@@ -25,6 +25,11 @@ function finishMinis(li) {
   li.querySelectorAll('.mini-dna_dcas9 svg.dna').forEach((svg) => setBubble(svg, ART.TARGET_CX, { hw: 40, guide: true }));
 }
 
+function setCollapsed(section, on) {
+  section.classList.toggle('collapsed', on);
+  section.querySelector('.nb-act').setAttribute('aria-expanded', String(!on));
+}
+
 function renderBadge() {
   badge.hidden = unread === 0;
   badge.textContent = `+${unread}`;
@@ -55,9 +60,13 @@ export const notebook = {
     if (!section) {
       section = document.createElement('section');
       section.dataset.act = actId;
-      section.innerHTML = `<h3>${actTitle}</h3><ol></ol>`;
+      // Tap an act's heading to collapse or expand its steps.
+      section.innerHTML = `<h3><button type="button" class="nb-act" aria-expanded="true"><svg class="nb-caret" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6 L8 11 L13 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></button></h3><ol></ol>`;
+      section.querySelector('.nb-act span').textContent = actTitle;
+      section.querySelector('.nb-act').addEventListener('click', () => setCollapsed(section, !section.classList.contains('collapsed')));
       body.appendChild(section);
     }
+    setCollapsed(section, false); // a new step always shows
     const li = document.createElement('li');
     li.className = 'new';
     const arrow = make.length ? `<span class="op">→</span>${make.map(mini).join('')}` : '';
