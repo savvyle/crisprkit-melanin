@@ -136,3 +136,9 @@ export const ACTS = [
     quizzes: {},
   },
 ];
+
+// Act 2 also writes Act 1's steps in the notebook if the player makes them
+// (even on the way to making melanin). No check-in, since Act 1 asked already.
+for (const [rid, q] of Object.entries(ACTS[0].quizzes)) {
+  ACTS[1].quizzes[rid] ??= { note: { ...q.note, text: q.note?.text || q.correct } };
+}

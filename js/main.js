@@ -234,7 +234,6 @@ function failAct() {
   const card = openModal(`
     <p class="eyebrow">Act 2 · Try again</p>
     <h2>Melanin was still made</h2>
-    <div class="pile">${ART.melanin()}</div>
     <p>You didn't block melanin production. The tyrosinase gene was copied into mRNA, so the cell built the enzyme and made melanin. Restart and stop the gene from being copied.</p>
     <div class="actions"><button class="btn primary" data-restart>Restart Act 2</button></div>`);
   card.querySelector('[data-restart]').addEventListener('click', restart);
