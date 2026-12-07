@@ -11,13 +11,25 @@
     <div id="stage">
       <header id="topbar">
         <span>CRISPRkit · Melanin</span>
-        <span id="act-label"></span>
+        <button id="act-btn" type="button" aria-haspopup="menu" aria-expanded="false">
+          <svg class="caret" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6 L8 11 L13 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="act-label"></span>
+        </button>
       </header>
+      <div id="act-menu" role="menu" hidden></div>
       <div id="tray"></div>
-      <div id="bench"></div>
-      <div id="hint" hidden></div>
+      <div id="bench">
+        <p id="bench-hint">Drag objects to the workspace below to see how they interact.</p>
+        <p id="bench-desc" class="off"></p>
+      </div>
     </div>
 
+    <!-- Act 2 only: step back one reaction, or start the act over. -->
+    <div id="act-tools" hidden>
+      <button class="tool" type="button" data-undo>↶ Undo</button>
+      <button class="tool" type="button" data-restart>↻ Restart</button>
+    </div>
+
+    <div id="tip" role="tooltip" hidden></div>
     <div id="overlay" hidden></div>
 
     <button id="nb-tab" aria-controls="nb-panel" aria-expanded="false">
@@ -26,11 +38,9 @@
     </button>
     <div id="nb-scrim"></div>
     <aside id="nb-panel" aria-label="Lab notebook">
-      <header class="nb-head">
-        <h2>Lab notebook</h2>
-        <button class="nb-close" aria-label="Close notebook">×</button>
-      </header>
+      <header class="nb-head"><h2>Lab notebook</h2></header>
       <div class="nb-body"></div>
+      <button class="nb-close" aria-label="Close notebook">×</button>
     </aside>
   </main>
   <script type="module" src="js/main.js"></script>

@@ -1,9 +1,9 @@
-// Shared timing helpers. ?speed=4 speeds up every animation (for testing);
-// ?idle=5 shortens the idle-hint timer.
+// Shared timing helpers. Animation speed is set by the role picked on the
+// start page (player 1, developer 5); ?speed=N in the URL overrides it.
 const params = new URLSearchParams(location.search);
-export const SPEED = Number(params.get('speed')) || 1;
-export const IDLE_SECONDS = Number(params.get('idle')) || 40;
-export const MISSES_FOR_HINT = 6;
+const URL_SPEED = Number(params.get('speed')) || 0;
+export let SPEED = URL_SPEED || 1;
+export function setSpeed(n) { SPEED = URL_SPEED || n; }
 
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
