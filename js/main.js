@@ -5,7 +5,7 @@
 import { Unit, stage, spot } from './components.js';
 import { attachPiece } from './drag.js';
 import { ART } from './art.js';
-import { ease, sleep } from './util.js';
+import { ease, sleep, setSpeed } from './util.js';
 import { askQuiz } from './quiz.js';
 import { openModal, closeModal } from './modal.js';
 import { notebook } from './notebook.js';
@@ -324,9 +324,12 @@ function failAct() {
 const actBtn = document.getElementById('act-btn');
 const actMenu = document.getElementById('act-menu');
 
+// Only developers can jump between acts; players go through them in order.
 function refreshActMenu() {
-  actBtn.disabled = !!game.reacting;
-  if (game.reacting) closeActMenu();
+  const dev = game.role === 'developer';
+  actBtn.classList.toggle('locked', !dev);
+  actBtn.disabled = !dev || !!game.reacting;
+  if (actBtn.disabled) closeActMenu();
 }
 
 function openActMenu() {
@@ -456,4 +459,33 @@ window.addEventListener('resize', () => {
   tip.hide();
 });
 
-loadAct(0);
+// ---------- start page: player or developer ----------
+const ROLES = {
+  player: { speed: 1 },
+  developer: { speed: 5 },
+};
+
+function chooseRole() {
+  game.busy = true;
+  actLabel.textContent = '';
+  const card = openModal(`
+    <p class="eyebrow">CRISPRkit · Melanin</p>
+    <h2>Who's playing?</h2>
+    <div class="roles">
+      <button class="role" type="button" data-role="player">
+        <b>Player</b><span>Play the acts in order, at normal speed.</span>
+      </button>
+      <button class="role" type="button" data-role="developer">
+        <b>Developer</b><span>Jump to any act from the top right. Animations run 5× faster.</span>
+      </button>
+    </div>`, { peek: false });
+  card.querySelectorAll('[data-role]').forEach((btn) => btn.addEventListener('click', () => {
+    game.role = btn.dataset.role;
+    setSpeed(ROLES[game.role].speed);
+    refreshActMenu();
+    loadAct(0);
+  }));
+}
+
+refreshActMenu();
+chooseRole();

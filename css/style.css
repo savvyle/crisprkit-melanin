@@ -73,6 +73,8 @@ button { font-family: inherit; }
 }
 #act-btn:hover, #act-btn[aria-expanded="true"] { background: #e6e0d4; color: var(--ink); }
 #act-btn:disabled { cursor: default; background: transparent; color: var(--muted); }
+#act-btn.locked { cursor: default; }
+#act-btn.locked .caret { display: none; }
 #act-btn .caret { width: 16px; height: 16px; flex: none; }
 #act-menu {
   position: absolute;
@@ -402,6 +404,25 @@ button { font-family: inherit; }
   cursor: pointer;
 }
 .tool:disabled { opacity: .4; cursor: default; }
+
+/* Start page: player or developer. */
+.roles { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+.role {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 14px 16px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: #fffaf0;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.role:hover { border-color: var(--ink); }
+.role b { font-size: 17px; }
+.role span { font-size: 14px; color: var(--muted); }
 
 .pile { display: flex; justify-content: flex-start; gap: 8px; margin: 4px 0 18px; }
 .pile svg { width: 30px; height: 30px; }
