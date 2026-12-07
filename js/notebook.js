@@ -63,10 +63,10 @@ export const notebook = {
     unread++;
     renderBadge();
     tab.animate([
-      { transform: 'translateY(-50%) rotate(0)' },
-      { transform: 'translateY(-50%) translateX(-6px) rotate(-4deg)' },
-      { transform: 'translateY(-50%) translateX(-3px) rotate(3deg)' },
-      { transform: 'translateY(-50%) rotate(0)' },
+      { transform: 'rotate(0)' },
+      { transform: 'translateX(-6px) rotate(-4deg)' },
+      { transform: 'translateX(-3px) rotate(3deg)' },
+      { transform: 'rotate(0)' },
     ], { duration: 600, easing: 'ease-in-out' });
   },
 

@@ -56,19 +56,36 @@ export const ART = {
     </svg>`;
   },
 
-  // Folded by default. The chain (beads) is used while the ribosome builds it.
+  // Inactive: a loose, pale tangle. Active (.active on a parent): a tight,
+  // bright fold with copper in its center and a glow. The chain of beads is
+  // shown while the ribosome is still building it.
   enzyme() {
     let beads = '';
     for (let i = 0; i < 14; i++) {
       beads += `<circle class="bead" cx="${f(10 + i * 7.7)}" cy="${f(50 + 10 * Math.sin(i * 0.9))}" r="5"/>`;
     }
-    const d = 'M22 62 C10 34 48 18 46 44 S82 72 72 42 S102 16 98 46 S72 88 52 76 S24 88 30 66 S62 50 76 62 S106 82 100 62';
+    const loose = 'M22 62 C10 34 48 18 46 44 S82 72 72 42 S102 16 98 46 S72 88 52 76 S24 88 30 66 S62 50 76 62 S106 82 100 62';
+    const tight = 'M44 64 C30 50 40 30 56 32 S82 30 80 46 S70 70 56 66 S38 50 50 42 S74 40 72 54 S56 64 52 54';
     return `<svg class="art enzyme" viewBox="0 0 120 100">
-      <g class="chain" fill="#e08a63" style="opacity:0">${beads}</g>
+      <g class="chain" fill="#e3a585" style="opacity:0">${beads}</g>
       <g class="fold">
-        <path class="main" d="${d}" fill="none" stroke="#e08a63" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="${d}" fill="none" stroke="#c8704c" stroke-width="2" stroke-linecap="round" opacity=".6"/>
-        <g class="site"><circle cx="54" cy="50" r="5.5" fill="#c27a45"/><circle cx="66" cy="54" r="5.5" fill="#c27a45"/></g>
+        <g class="loose">
+          <path d="${loose}" fill="none" stroke="#e8b9a0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="${loose}" fill="none" stroke="#cf9a80" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+        </g>
+        <g class="tight">
+          <circle cx="60" cy="49" r="44" fill="#ffd8a8" opacity=".45"/>
+          <g transform="translate(60 50) scale(1.45) translate(-61 -49)">
+            <path d="${tight}" fill="none" stroke="#d9472a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="${tight}" fill="none" stroke="#a8301b" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+            <circle cx="55" cy="49" r="4.5" fill="#c27a45" stroke="#fff3e0" stroke-width="1.2"/>
+            <circle cx="66" cy="51" r="4.5" fill="#c27a45" stroke="#fff3e0" stroke-width="1.2"/>
+          </g>
+          <g stroke="#f2b134" stroke-width="3.5" stroke-linecap="round">
+            <line x1="20" y1="20" x2="27" y2="27"/><line x1="100" y1="18" x2="93" y2="25"/>
+            <line x1="104" y1="80" x2="96" y2="74"/><line x1="16" y1="78" x2="24" y2="72"/>
+          </g>
+        </g>
       </g>
     </svg>`;
   },
@@ -80,14 +97,27 @@ export const ART = {
     </svg>`;
   },
 
+  // A small supply of three tyrosine molecules.
   tyrosine() {
-    return `<svg class="art tyrosine" viewBox="0 0 40 40">
-      <circle cx="20" cy="20" r="17" fill="#d9b98f"/><circle cx="14" cy="13" r="4" fill="#fff" opacity=".35"/>
-    </svg>`;
+    const ball = (cx) => `<g class="ball"><circle cx="${cx}" cy="22" r="15" fill="#d9b98f"/><circle cx="${cx - 5}" cy="16" r="3.5" fill="#fff" opacity=".35"/></g>`;
+    return `<svg class="art tyrosine" viewBox="0 0 98 44">${ball(17)}${ball(49)}${ball(81)}</svg>`;
   },
 
+  // One melanin granule (used in the notebook and on the end card).
   melanin() {
     return `<svg class="art melanin" viewBox="0 0 40 40"><rect x="3" y="3" width="34" height="34" rx="8" fill="#4a2c22"/></svg>`;
+  },
+
+  // The pile of melanin made so far. Cubes sit inside the box, so the label
+  // underneath is never covered.
+  pile(n = 0) {
+    const spots = [[22, 34], [52, 34], [82, 34], [37, 6], [67, 6], [52, -22]];
+    let cubes = '';
+    for (let i = 0; i < Math.min(n, spots.length); i++) {
+      const [x, y] = spots[i];
+      cubes += `<rect x="${x - 13}" y="${y + 4}" width="26" height="26" rx="6" fill="#4a2c22"/>`;
+    }
+    return `<svg class="art pile" viewBox="0 -24 104 92">${cubes}</svg>`;
   },
 
   grna() {

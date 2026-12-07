@@ -9,7 +9,7 @@ export function askQuiz({ question, correct, wrong }) {
         <p class="eyebrow">What did you see?</p>
         <h2>${question}</h2>
         <div class="options"></div>
-      </div>`);
+      </div>`, { top: true });
     const box = card.querySelector('.options');
     const options = shuffle([{ text: correct, ok: true }, ...wrong.map((text) => ({ text, ok: false }))]);
 

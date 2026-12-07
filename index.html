@@ -18,6 +18,7 @@
       <div id="hint" hidden></div>
     </div>
 
+    <div id="tip" role="tooltip" hidden></div>
     <div id="overlay" hidden></div>
 
     <button id="nb-tab" aria-controls="nb-panel" aria-expanded="false">
@@ -26,11 +27,9 @@
     </button>
     <div id="nb-scrim"></div>
     <aside id="nb-panel" aria-label="Lab notebook">
-      <header class="nb-head">
-        <h2>Lab notebook</h2>
-        <button class="nb-close" aria-label="Close notebook">×</button>
-      </header>
+      <header class="nb-head"><h2>Lab notebook</h2></header>
       <div class="nb-body"></div>
+      <button class="nb-close" aria-label="Close notebook">×</button>
     </aside>
   </main>
   <script type="module" src="js/main.js"></script>
