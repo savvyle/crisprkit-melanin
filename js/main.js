@@ -31,7 +31,7 @@ const game = {
     benchHint.classList.toggle('off', !!u || !!this.act?.empty);
     // What's on the workspace is described along the bottom (desc may use <b>).
     if (u) benchDesc.innerHTML = u.def.desc;
-    benchDesc.classList.toggle('off', !u);
+    benchDesc.classList.toggle('off', !u || !!this.hideDesc);
   },
   _busy: true,
   get busy() { return this._busy; },
@@ -128,6 +128,8 @@ async function react(rid, mover, bench) {
   const gene = [mover, bench].find((x) => x.type === 'dna_dcas9');
   if (gene && act.tries) game.tried += 1;
 
+  game.hideDesc = true; // description out of the way while products appear below
+  benchDesc.classList.add('off');
   game.reacting = true; // the act menu waits until the animation is over
   refreshActMenu();
   const products = (await REACTIONS[rid](game, { mover, bench })) || [];
@@ -143,6 +145,7 @@ async function react(rid, mover, bench) {
     if (act.predict?.after === rid) await predict(act.predict);
   }
   for (const p of products) await game.takeBench(p);
+  game.hideDesc = false;
   game.bench = game.bench; // refresh the description (the bench thing may have changed type)
 
   if (act.failOn === rid) {
@@ -371,6 +374,7 @@ function goToAct(i) {
 function loadAct(i, { intro = true } = {}) {
   game.actIndex = i;
   game.history = [];
+  game.hideDesc = false;
   resetHints();
   game.tried = 0; // times something was brought to the bound gene
   game.failed = false;
