@@ -131,7 +131,7 @@ function note(entry) {
 }
 
 async function ask(quiz) {
-  await askQuiz(quiz);
+  if (quiz.question) await askQuiz(quiz); // quizzes with only a note just go in the notebook
   // note.text: optional fuller sentence for the notebook
   note({ use: quiz.note?.use, make: quiz.note?.make, text: quiz.note?.text || quiz.correct });
 }

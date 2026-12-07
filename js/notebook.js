@@ -1,6 +1,6 @@
 // Lab notebook: a hidden tab on the right. Every quiz answered correctly
 // becomes an entry here.
-import { ART } from './art.js';
+import { ART, setBubble } from './art.js';
 
 const tab = document.getElementById('nb-tab');
 const badge = tab.querySelector('.badge');
@@ -18,6 +18,11 @@ function mini(token) {
   if (kind.endsWith('!x')) { kind = kind.slice(0, -2); cls += ' crossed'; }
   if (kind.endsWith('+')) { kind = kind.slice(0, -1); cls += ' loaded active bound'; }
   return `<span class="${cls} mini-${kind}">${ART[kind]()}</span>`;
+}
+
+// Mini icons drawn from live markup (the bound DNA needs its bubble opened).
+function finishMinis(li) {
+  li.querySelectorAll('.mini-dna_dcas9 svg.dna').forEach((svg) => setBubble(svg, ART.TARGET_CX, { hw: 40, guide: true }));
 }
 
 function renderBadge() {
@@ -57,6 +62,7 @@ export const notebook = {
     li.className = 'new';
     const arrow = make.length ? `<span class="op">→</span>${make.map(mini).join('')}` : '';
     li.innerHTML = `<div class="eq">${use.map(mini).join('<span class="op">+</span>')}${arrow}</div><p>${text}</p>`;
+    finishMinis(li);
     section.querySelector('ol').appendChild(li);
     body.scrollTop = body.scrollHeight;
 

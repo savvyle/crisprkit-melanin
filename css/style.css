@@ -397,9 +397,9 @@ button { font-family: inherit; }
   background-attachment: local;
 }
 .nb-body h3 {
-  font-size: 12px;
+  font-size: 17px;
   text-transform: uppercase;
-  letter-spacing: .08em;
+  letter-spacing: .06em;
   color: var(--red);
   margin: 18px 0 6px;
 }
@@ -442,6 +442,7 @@ button { font-family: inherit; }
   height: 30px;
 }
 .mini svg { width: 100%; height: 100%; overflow: visible; }
+.mini-dna_dcas9 { width: 64px; }
 .mini-enzyme.active svg { filter: drop-shadow(0 0 4px rgba(240, 150, 70, .9)); }
 .crossed::after {
   content: "";

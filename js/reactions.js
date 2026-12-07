@@ -276,6 +276,7 @@ export const REACTIONS = {
     setBubble(svg, (DNA_TARGET[0] + DNA_TARGET[1]) / 2, { hw: 40, guide: true });
     g.discard(c);
     dna.setType('dna_dcas9');
+    dna.home = g.homeFor('dna_dcas9'); // a new thing: it gets its own spot in storage
     await squash(dna, 'dcas9');
   },
 

@@ -49,6 +49,18 @@ export function setBubble(svg, cx, { hw = 40, guide = false } = {}) {
 }
 
 export const ART = {
+  TARGET_CX: (DNA_TARGET[0] + DNA_TARGET[1]) / 2,
+
+  // The DNA held by dCas9 (notebook icon): dCas9 behind, DNA in front.
+  // Call setBubble on the inner .dna svg to unwind it.
+  dna_dcas9() {
+    const inner = (s, attrs) => s.replace('<svg ', `<svg ${attrs} `);
+    return `<svg class="art dna_dcas9" viewBox="0 0 320 100">
+      ${inner(ART.dcas9(), 'x="105" y="0" width="110" height="100"')}
+      ${inner(ART.dna(), 'x="0" y="10" width="320" height="80"')}
+    </svg>`;
+  },
+
   // The helix is drawn through a clip window, so a stretch of it can be
   // swapped for an unwound "bubble" (see setBubble).
   dna() {

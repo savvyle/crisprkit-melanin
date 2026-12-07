@@ -64,13 +64,20 @@ export const ACTS = [
     intro: 'dCas9 is a Cas9 protein that has been changed so it can\'t cut DNA. Can you stop this cell from making melanin, without cutting the gene?',
     start: ['dna', 'grna', 'dcas9', 'polymerase', 'ribosome', 'cu', 'tyrosine'],
     home: {
-      dna: [0, 0], grna: [1, 0], dcas9: [2, 0],
+      dna: [0, 0], grna: [1, 0], dcas9: [2, 0], dcas9_grna: [2, 0],
+      // The bound DNA is wide, so it takes the middle of the top row (the
+      // gRNA has been used up by then).
+      dna_dcas9: [1, 0],
       polymerase: [0, 1], ribosome: [1, 1], cu: [2, 1],
       tyrosine: [0, 2], mrna: [1, 2], enzyme: [2, 2], enzyme_active: [2, 2],
       melanin: [1, 3],
     },
     finish: 'block',
     quizzes: {
+      // No check-in here, just a notebook entry.
+      load: {
+        note: { use: ['grna', 'dcas9'], make: ['dcas9+'], text: 'The gRNA bound to dCas9.' },
+      },
       bind: {
         question: 'What did dCas9 just do to the gene?',
         correct: 'dCas9 found its matching sequence and held on.',
@@ -79,7 +86,7 @@ export const ACTS = [
           'dCas9 copied the gene into mRNA.',
           'dCas9 deleted the tyrosinase gene.',
         ],
-        note: { use: ['dcas9+', 'dna'], text: 'dCas9 found its matching sequence and held on.' },
+        note: { use: ['dcas9+', 'dna'], make: ['dna_dcas9'], text: 'dCas9 found its matching sequence and held on.' },
       },
       block: {
         question: 'Why was no mRNA made this time?',
