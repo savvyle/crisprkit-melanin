@@ -199,22 +199,18 @@ button { font-family: inherit; }
 
 /* quizzes sit at the top so the result on the bench stays visible */
 #overlay.top {
-  align-items: flex-start;
-  padding-top: 10px;
+  align-items: center;
   background: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   pointer-events: none;
 }
-/* The check-in covers exactly the storage tray (#tray). */
+/* The check-in sits in the middle, as wide as the storage tray, and grows to fit every choice. */
 #overlay.top .card.quiz-card {
-  position: absolute;
-  left: 3%;
-  right: 3%;
-  top: 6.5%;
-  height: 40%;
-  width: auto;
+  width: 94%;
+  height: auto;
   max-height: none;
+  overflow: visible;
   pointer-events: auto;
   border-radius: 22px;
   padding: 0;
@@ -238,7 +234,7 @@ button { font-family: inherit; }
   cursor: pointer;
 }
 .quiz h2 { font-size: 17px !important; line-height: 1.25; margin: 0 0 8px !important; }
-.quiz .options { flex: 1; min-height: 0; overflow-y: auto; gap: 6px; }
+.quiz .options { gap: 6px; }
 .quiz .option { padding: 7px 12px; font-size: 14px; }
 .option.selected { border-color: var(--ink); background: #fffaf0; }
 .quiz-foot { display: flex; justify-content: flex-end; padding-top: 8px; }
@@ -246,7 +242,7 @@ button { font-family: inherit; }
 .quiz-foot .btn:disabled { opacity: .35; cursor: default; }
 .quiz-pill {
   position: absolute;
-  top: 7.5%;
+  top: 48%; /* just under the storage tray */
   left: 50%;
   transform: translateX(-50%);
   pointer-events: auto;

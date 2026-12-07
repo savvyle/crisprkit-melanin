@@ -81,10 +81,6 @@ export const ART = {
             <circle cx="55" cy="49" r="4.5" fill="#c27a45" stroke="#fff3e0" stroke-width="1.2"/>
             <circle cx="66" cy="51" r="4.5" fill="#c27a45" stroke="#fff3e0" stroke-width="1.2"/>
           </g>
-          <g stroke="#f2b134" stroke-width="3.5" stroke-linecap="round">
-            <line x1="20" y1="20" x2="27" y2="27"/><line x1="100" y1="18" x2="93" y2="25"/>
-            <line x1="104" y1="80" x2="96" y2="74"/><line x1="16" y1="78" x2="24" y2="72"/>
-          </g>
         </g>
       </g>
     </svg>`;
