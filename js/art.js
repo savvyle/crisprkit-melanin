@@ -1,0 +1,115 @@
+// SVG art for every piece. Colors follow the melanin pathway diagram.
+let uid = 0;
+const f = (n) => n.toFixed(1);
+const helixY = (x) => 40 + 24 * Math.sin((x / 80) * Math.PI * 2);
+
+// Rungs in this x-range (svg units) are the dCas9 target sequence.
+export const DNA_TARGET = [110, 152];
+
+export const ART = {
+  dna() {
+    let a = '';
+    let b = '';
+    let rungs = '';
+    for (let x = 0; x <= 320; x += 4) {
+      const y = helixY(x);
+      a += `${x},${f(y)} `;
+      b += `${x},${f(80 - y)} `;
+    }
+    for (let x = 8; x < 320; x += 12) {
+      const y = helixY(x);
+      const target = x >= DNA_TARGET[0] && x <= DNA_TARGET[1] ? ' target' : '';
+      rungs += `<line class="rung${target}" data-x="${x}" x1="${x}" y1="${f(y)}" x2="${x}" y2="${f(80 - y)}"/>`;
+    }
+    return `<svg class="art dna" viewBox="0 0 320 80">
+      <g stroke="#b9d3f1" stroke-width="3.5" stroke-linecap="round">${rungs}</g>
+      <polyline points="${b}" fill="none" stroke="#a9c9ee" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline points="${a}" fill="none" stroke="#6f9fd8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`;
+  },
+
+  polymerase() {
+    return `<svg class="art polymerase" viewBox="0 0 100 100">
+      <path d="M52 6 C80 8 96 34 92 60 C88 84 66 96 44 92 C20 88 6 70 8 46 C10 22 28 4 52 6Z" fill="#5566d4"/>
+      <ellipse cx="36" cy="28" rx="13" ry="7" transform="rotate(-25 36 28)" fill="#fff" opacity=".28"/>
+    </svg>`;
+  },
+
+  ribosome() {
+    return `<svg class="art ribosome" viewBox="0 0 120 110">
+      <ellipse cx="60" cy="80" rx="46" ry="26" fill="#7556b8"/>
+      <path d="M18 50 C12 20 40 4 66 6 C96 8 114 30 108 54 C102 74 72 74 54 72 C34 70 22 66 18 50Z" fill="#9a7bd4"/>
+      <ellipse cx="44" cy="24" rx="16" ry="7" transform="rotate(-12 44 24)" fill="#fff" opacity=".28"/>
+    </svg>`;
+  },
+
+  mrna() {
+    const id = `mrna-clip-${++uid}`;
+    let ticks = '';
+    for (let x = 8; x < 296; x += 10) ticks += `<line x1="${x}" y1="20" x2="${x}" y2="9"/>`;
+    return `<svg class="art mrna" viewBox="0 0 300 30">
+      <defs><clipPath id="${id}"><rect class="grow" x="0" y="-10" width="300" height="50"/></clipPath></defs>
+      <g clip-path="url(#${id})">
+        <g stroke="#7cc0b2" stroke-width="3" stroke-linecap="round">${ticks}</g>
+        <path d="M4 21 H296" stroke="#4f9e8f" stroke-width="5" stroke-linecap="round"/>
+      </g>
+    </svg>`;
+  },
+
+  // Folded by default. The chain (beads) is used while the ribosome builds it.
+  enzyme() {
+    let beads = '';
+    for (let i = 0; i < 14; i++) {
+      beads += `<circle class="bead" cx="${f(10 + i * 7.7)}" cy="${f(50 + 10 * Math.sin(i * 0.9))}" r="5"/>`;
+    }
+    const d = 'M22 62 C10 34 48 18 46 44 S82 72 72 42 S102 16 98 46 S72 88 52 76 S24 88 30 66 S62 50 76 62 S106 82 100 62';
+    return `<svg class="art enzyme" viewBox="0 0 120 100">
+      <g class="chain" fill="#e08a63" style="opacity:0">${beads}</g>
+      <g class="fold">
+        <path class="main" d="${d}" fill="none" stroke="#e08a63" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="${d}" fill="none" stroke="#c8704c" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+        <g class="site"><circle cx="54" cy="50" r="5.5" fill="#c27a45"/><circle cx="66" cy="54" r="5.5" fill="#c27a45"/></g>
+      </g>
+    </svg>`;
+  },
+
+  cu() {
+    return `<svg class="art cu" viewBox="0 0 80 40">
+      <circle cx="22" cy="20" r="13" fill="#c27a45"/><circle cx="58" cy="20" r="13" fill="#c27a45"/>
+      <circle cx="18" cy="15" r="3.5" fill="#fff" opacity=".35"/><circle cx="54" cy="15" r="3.5" fill="#fff" opacity=".35"/>
+    </svg>`;
+  },
+
+  tyrosine() {
+    return `<svg class="art tyrosine" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="17" fill="#d9b98f"/><circle cx="14" cy="13" r="4" fill="#fff" opacity=".35"/>
+    </svg>`;
+  },
+
+  melanin() {
+    return `<svg class="art melanin" viewBox="0 0 40 40"><rect x="3" y="3" width="34" height="34" rx="8" fill="#4a2c22"/></svg>`;
+  },
+
+  grna() {
+    let t = '';
+    for (let x = 12; x <= 84; x += 9) t += `<line x1="${x}" y1="66" x2="${x}" y2="54"/>`;
+    for (let y = 36; y <= 60; y += 7) t += `<line x1="96" y1="${y}" x2="120" y2="${y}"/>`;
+    return `<svg class="art grna" viewBox="0 0 150 76">
+      <g fill="none" stroke="#8fb8e6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        ${t}<path d="M6 66 H96 V30 A12 12 0 0 1 120 30 V66 H146"/>
+      </g>
+    </svg>`;
+  },
+
+  // The "cargo" hairpin appears once the gRNA is loaded.
+  dcas9() {
+    return `<svg class="art dcas9" viewBox="0 0 110 100">
+      <path d="M40 8 C60 2 76 18 72 34 C70 44 82 46 94 50 C108 56 108 78 96 88 C80 100 40 100 22 86 C4 72 6 46 18 30 C24 20 30 12 40 8Z" fill="#c94f43"/>
+      <ellipse cx="42" cy="24" rx="10" ry="6" transform="rotate(-20 42 24)" fill="#fff" opacity=".25"/>
+      <g class="cargo" fill="none" stroke="#a9cdf2" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M30 70 H64 V52 A8 8 0 0 1 80 52 V70 H92"/>
+        <line x1="64" y1="58" x2="80" y2="58"/><line x1="64" y1="64" x2="80" y2="64"/>
+      </g>
+    </svg>`;
+  },
+};
