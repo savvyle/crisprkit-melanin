@@ -52,12 +52,14 @@ export const ART = {
   TARGET_CX: (DNA_TARGET[0] + DNA_TARGET[1]) / 2,
 
   // The DNA held by dCas9 (notebook icon): dCas9 behind, DNA in front.
+  // Laid out in the notebook's 40x30 icon box so each part is drawn at the
+  // same size as its own icon (dCas9 fills the height, DNA fills the width).
   // Call setBubble on the inner .dna svg to unwind it.
   dna_dcas9() {
     const inner = (s, attrs) => s.replace('<svg ', `<svg ${attrs} `);
-    return `<svg class="art dna_dcas9" viewBox="0 0 320 100">
-      ${inner(ART.dcas9(), 'x="105" y="0" width="110" height="100"')}
-      ${inner(ART.dna(), 'x="0" y="10" width="320" height="80"')}
+    return `<svg class="art dna_dcas9" viewBox="0 0 40 30">
+      ${inner(ART.dcas9(), 'x="3.5" y="0" width="33" height="30"')}
+      ${inner(ART.dna(), 'x="0" y="10" width="40" height="10"')}
     </svg>`;
   },
 
