@@ -427,7 +427,7 @@ function endAct() {
       <div class="pile">${pile}</div>
       <div class="actions">
         <button class="btn ghost" data-notebook>Review notebook</button>
-        <button class="btn primary" data-next>Continue to Act 2</button>
+        <button class="btn primary" data-next>Go to Act 2</button>
       </div>`);
     card.querySelector('[data-notebook]').addEventListener('click', () => notebook.open());
     card.querySelector('[data-next]').addEventListener('click', () => loadAct(1));

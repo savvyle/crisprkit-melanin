@@ -374,7 +374,9 @@ button { font-family: inherit; }
 .option.wrong { opacity: .42; text-decoration: line-through; text-decoration-color: rgba(58, 58, 58, .4); }
 .option.right { border-color: var(--good); background: #eaf5ec; box-shadow: 0 0 0 4px rgba(111, 174, 122, .18); }
 
-.actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; margin-top: 4px; }
+.actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 4px; }
+/* Keep a card's buttons on one line, even on a phone. */
+.actions .btn { white-space: nowrap; padding: 10px 15px; font-size: 14px; }
 .btn {
   border: none;
   border-radius: 999px;
@@ -401,7 +403,7 @@ button { font-family: inherit; }
 }
 .tool:disabled { opacity: .4; cursor: default; }
 
-.pile { display: flex; justify-content: center; gap: 8px; margin: 4px 0 18px; }
+.pile { display: flex; justify-content: flex-start; gap: 8px; margin: 4px 0 18px; }
 .pile svg { width: 30px; height: 30px; }
 
 .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 18px; }
