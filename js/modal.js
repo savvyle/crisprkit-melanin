@@ -9,7 +9,8 @@ const overlay = document.getElementById('overlay');
 const HIDE_SECONDS = 5;
 let stopPeek = null;
 
-export function openModal(html, { top = false } = {}) {
+// `peek: false` leaves out Hide 5s (the act intro cards don't need it).
+export function openModal(html, { top = false, peek: canPeek = true } = {}) {
   stopPeek?.();
   overlay.innerHTML = '';
   overlay.classList.toggle('top', top);
@@ -18,6 +19,11 @@ export function openModal(html, { top = false } = {}) {
   card.innerHTML = html;
   // Put "Hide 5s" on the same row as the card's eyebrow line, so it never
   // sits on top of the question text.
+  if (!canPeek) {
+    overlay.appendChild(card);
+    overlay.hidden = false;
+    return card;
+  }
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'peek';

@@ -312,7 +312,7 @@ function loadAct(i, { intro = true } = {}) {
       <p class="eyebrow">CRISPRkit · Act ${i + 1}</p>
       <h2>${act.title}</h2>
       <p>${act.intro}</p>
-      <div class="actions"><button class="btn primary" data-pick>Choose another act</button></div>`);
+      <div class="actions"><button class="btn primary" data-pick>Choose another act</button></div>`, { peek: false });
     card.querySelector('[data-pick]').addEventListener('click', (e) => {
       e.stopPropagation();
       openActMenu();
@@ -325,7 +325,7 @@ function loadAct(i, { intro = true } = {}) {
     <h2>${act.title}</h2>
     <p>${act.intro}</p>
     <p class="tip-line">Tap or hover over anything to learn what it does.</p>
-    <div class="actions"><button class="btn primary" data-go>Start</button></div>`);
+    <div class="actions"><button class="btn primary" data-go>Start</button></div>`, { peek: false });
   card.querySelector('[data-go]').addEventListener('click', () => {
     closeModal();
     game.busy = false;
