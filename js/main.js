@@ -107,7 +107,11 @@ async function react(rid, mover, bench) {
   game.busy = true;
   tip.hide();
 
+  game.reacting = true; // the act menu waits until the animation is over
+  refreshActMenu();
   const products = (await REACTIONS[rid](game, { mover, bench })) || [];
+  game.reacting = false;
+  refreshActMenu();
 
   const act = game.act;
   const quiz = act.quizzes[rid];
@@ -236,6 +240,56 @@ function failAct() {
   card.querySelector('[data-restart]').addEventListener('click', restart);
 }
 
+// ---------- act menu (top right) ----------
+const actBtn = document.getElementById('act-btn');
+const actMenu = document.getElementById('act-menu');
+
+function refreshActMenu() {
+  actBtn.disabled = !!game.reacting;
+  if (game.reacting) closeActMenu();
+}
+
+function openActMenu() {
+  actMenu.innerHTML = '';
+  ACTS.forEach((a, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('role', 'menuitem');
+    if (i === game.actIndex) b.className = 'current';
+    b.innerHTML = `<span class="num">Act ${i + 1}</span><span></span>${a.empty ? '<span class="soon">soon</span>' : ''}`;
+    b.children[1].textContent = a.title;
+    b.addEventListener('click', () => {
+      closeActMenu();
+      goToAct(i);
+    });
+    actMenu.appendChild(b);
+  });
+  actMenu.hidden = false;
+  actBtn.setAttribute('aria-expanded', 'true');
+}
+
+function closeActMenu() {
+  actMenu.hidden = true;
+  actBtn.setAttribute('aria-expanded', 'false');
+}
+
+actBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (actMenu.hidden) openActMenu();
+  else closeActMenu();
+});
+document.addEventListener('pointerdown', (e) => {
+  if (!actMenu.hidden && !actMenu.contains(e.target) && !actBtn.contains(e.target)) closeActMenu();
+});
+
+// Jump to any act. This act's notebook entries stay; everything on the
+// table is reset.
+function goToAct(i) {
+  closeModal();
+  notebook.close();
+  loadAct(i);
+}
+
 // ---------- acts ----------
 function loadAct(i, { intro = true } = {}) {
   game.actIndex = i;
@@ -252,6 +306,19 @@ function loadAct(i, { intro = true } = {}) {
   act.start.forEach((type) => game.makeUnit(type));
   game.notesAtStart = notebook.count();
   if (!intro) { game.busy = false; return; }
+
+  if (act.empty) {
+    const card = openModal(`
+      <p class="eyebrow">CRISPRkit · Act ${i + 1}</p>
+      <h2>${act.title}</h2>
+      <p>${act.intro}</p>
+      <div class="actions"><button class="btn primary" data-pick>Choose another act</button></div>`);
+    card.querySelector('[data-pick]').addEventListener('click', (e) => {
+      e.stopPropagation();
+      openActMenu();
+    });
+    return;
+  }
 
   const card = openModal(`
     <p class="eyebrow">CRISPRkit · Act ${i + 1}</p>

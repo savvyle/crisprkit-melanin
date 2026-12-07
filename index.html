@@ -11,8 +11,11 @@
     <div id="stage">
       <header id="topbar">
         <span>CRISPRkit · Melanin</span>
-        <span id="act-label"></span>
+        <button id="act-btn" type="button" aria-haspopup="menu" aria-expanded="false">
+          <span id="act-label"></span><span class="caret">▾</span>
+        </button>
       </header>
+      <div id="act-menu" role="menu" hidden></div>
       <div id="tray"></div>
       <div id="bench"></div>
     </div>

@@ -116,4 +116,23 @@ export const ACTS = [
       note: { use: ['ribosome', 'cu', 'tyrosine'], make: ['melanin!x'] },
     },
   },
+  // Not built yet: these show a "coming soon" card and an empty table.
+  {
+    id: 'act3',
+    title: 'Cas9 vs dCas9',
+    empty: true,
+    intro: 'Compare Cas9, which cuts DNA, with dCas9, which only holds on. This act is still being built.',
+    start: [],
+    home: {},
+    quizzes: {},
+  },
+  {
+    id: 'act4',
+    title: 'Putting it all together',
+    empty: true,
+    intro: 'Use everything you\'ve learned. This act is still being built.',
+    start: [],
+    home: {},
+    quizzes: {},
+  },
 ];
