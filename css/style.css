@@ -252,7 +252,8 @@ button { font-family: inherit; }
 .quiz .options { gap: 6px; }
 .quiz .option { padding: 7px 12px; font-size: 14px; }
 .option.selected { border-color: var(--ink); background: #fffaf0; }
-.quiz-foot { display: flex; justify-content: flex-end; padding-top: 8px; }
+.quiz-foot { display: flex; justify-content: flex-end; align-items: center; gap: 12px; padding-top: 8px; }
+.quiz-msg { flex: 1; font-size: 13px; color: var(--red); }
 .quiz-foot .btn { padding: 9px 22px; }
 .quiz-foot .btn:disabled { opacity: .35; cursor: default; }
 .peek-pill {

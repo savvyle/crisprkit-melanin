@@ -92,14 +92,19 @@ export const ACTS = [
         note: { use: ['dcas9+', 'dna'], make: ['dna_dcas9'], text: 'dCas9 found its matching sequence and held on.' },
       },
       block: {
-        question: 'Why was no mRNA made this time?',
-        correct: 'dCas9 blocked RNA polymerase from moving along the gene.',
+        question: 'What happened?',
+        // Select all that apply.
+        correct: [
+          'dCas9 was in the way.',
+          'mRNA cannot be made.',
+          'RNA polymerase cannot read the DNA.',
+        ],
         wrong: [
           'dCas9 was in in the way.',
           'The gene was cut, so there was nothing to copy.',
           'Ribosome was in the way.',
         ],
-        note: { use: ['polymerase', 'dcas9+'], make: ['mrna!x'], text: 'dCas9 blocked RNA polymerase from moving along the gene.' },
+        note: { use: ['polymerase', 'dcas9+'], make: ['mrna!x'], text: 'dCas9 blocked RNA polymerase from moving along the gene, so mRNA cannot be made.' },
       },
     },
     // Asked twice: once as an ungraded prediction right after dCas9 binds
