@@ -6,7 +6,7 @@ export const ACTS = [
   {
     id: 'act1',
     title: 'Making melanin',
-    intro: 'Here is everything a pigment cell uses to make melanin. Bring things to the bench and see what fits together.',
+    intro: 'Let\'s make melanin, a pigment that makes your skin, hair and eyes a darker color.',
     start: ['dna', 'polymerase', 'ribosome', 'cu', 'tyrosine'],
     home: {
       dna: [0, 0], polymerase: [1, 0], ribosome: [2, 0],
@@ -19,7 +19,7 @@ export const ACTS = [
     quizzes: {
       transcribe: {
         question: 'What did RNA polymerase do?',
-        correct: 'It copied the gene into mRNA.',
+        correct: 'It used the gene to make mRNA.',
         wrong: [
           'It built the tyrosinase enzyme.',
           'It cut the DNA in half.',
@@ -82,7 +82,7 @@ export const ACTS = [
     quizzes: {
       // No check-in here, just a notebook entry.
       load: {
-        note: { use: ['grna', 'dcas9'], make: ['dcas9+'], text: 'The gRNA bound to dCas9.' },
+        note: { use: ['grna', 'dcas9'], make: ['dcas9+'], text: 'The guide RNA binds to dCas9.' },
       },
       bind: {
         question: 'What did dCas9 just do to the gene?',
@@ -103,7 +103,7 @@ export const ACTS = [
           'RNA polymerase cannot read the DNA.',
         ],
         wrong: [
-          'dCas9 was in in the way.',
+          'DNA was destroyed.',
           'The gene was cut, so there was nothing to copy.',
           'Ribosome was in the way.',
         ],
@@ -116,13 +116,13 @@ export const ACTS = [
     predict: {
       after: 'bind',
       question: 'What happens to melanin production now?',
-      correct: 'No melanin is made: no mRNA means no tyrosinase enzyme.',
+      correct: 'No melanin is made since no mRNA can be made.',
       wrong: [
-        'More melanin is made, because dCas9 speeds up the gene.',
-        'Melanin is made, because tyrosine is still there.',
-        'Melanin is made, but it comes out a different color.',
+        'No melanin is made; dCas9 destroyed the DNA.',
+        'Melanin is made since all the neccessary ingredients (e.g. tyrosine, Cu+) are there.',
+        'Melanin is made but it comes out a different color.',
       ],
-      note: { use: ['ribosome', 'cu', 'tyrosine'], make: ['melanin!x'] },
+      note: { use: ['mrna!x'], make: ['melanin!x'] },
     },
   },
   // Not built yet: these show a "coming soon" card and an empty table.

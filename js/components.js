@@ -21,7 +21,7 @@ export const DNA_END = 0.40;
 export const TYPES = {
   dna: {
     label: 'tyrosinase gene',
-    desc: 'Carries the instructions for making the tyrosinase enzyme.',
+    desc: 'A section of <b>DNA</b>. Can be read by <b>RNA polymerase</b> to make the tyrosinase enzyme.',
     members: [{ kind: 'dna', w: 0.88 }],
   },
   dna_dcas9: {
@@ -33,37 +33,37 @@ export const TYPES = {
   },
   polymerase: {
     label: 'RNA polymerase',
-    desc: 'An organelle that reads a gene and copies it into mRNA.',
+    desc: 'An organelle that reads a <b>gene</b> to make a messenger RNA strand <b>(mRNA)</b> for the <b>ribosome</b> to use.',
     members: [{ kind: 'polymerase', w: 0.17 }],
   },
   ribosome: {
     label: 'ribosome',
-    desc: 'An organelle that reads mRNA and builds a protein from it.',
+    desc: 'An organelle that can turn the <b>mRNA</b> into the <b>tyrosinase enzyme</b>.',
     members: [{ kind: 'ribosome', w: 0.19 }],
   },
   mrna: {
     label: 'mRNA',
-    desc: 'A copy of the gene that the cell can read.',
+    desc: 'A copy of the gene that the <b>ribosome</b> can read to make protein.',
     members: [{ kind: 'mrna', w: 0.7 }],
   },
   enzyme: {
     label: 'tyrosinase (inactive)',
-    desc: 'An enzyme that turns tyrosine into melanin, once it\'s activated.',
+    desc: 'An enzyme that turns <b>tyrosine</b> into <b>melanin</b>, once it\'s activated.',
     members: [{ kind: 'enzyme', w: 0.3 }],
   },
   enzyme_active: {
     label: 'tyrosinase (active)',
-    desc: 'An enzyme that turns tyrosine into melanin.',
+    desc: 'An enzyme that turns <b>tyrosine</b> into <b>melanin</b>.',
     members: [{ kind: 'enzyme', w: 0.3, cls: 'active' }],
   },
   cu: {
     label: 'Cu⁺ ions',
-    desc: 'Copper ions. They activate the tyrosinase enzyme.',
+    desc: 'Copper ions. They activate the <b>tyrosinase enzyme</b>.',
     members: [{ kind: 'cu', w: 0.12 }],
   },
   tyrosine: {
     label: 'tyrosine',
-    desc: 'A molecule that can be turned into melanin.',
+    desc: 'A molecule that can be turned into <b>melanin</b> by the <b>tyrosinase enzyme</b>.',
     members: [{ kind: 'tyrosine', w: 0.17 }],
   },
   melanin: {
@@ -73,17 +73,17 @@ export const TYPES = {
   },
   grna: {
     label: 'gRNA',
-    desc: 'Guide RNA. Its sequence can locate a specific region of DNA.',
+    desc: 'Guide RNA. Its sequence can guide <b>dCas9</b> to a specific region of <b>DNA</b>.',
     members: [{ kind: 'grna', w: 0.26 }],
   },
   dcas9: {
     label: 'dCas9',
-    desc: 'A protein that binds to DNA with the help of a guide RNA.',
+    desc: 'A protein that binds to <b>DNA</b> with the help of a <b>guide RNA</b>.',
     members: [{ kind: 'dcas9', w: 0.3 }],
   },
   dcas9_grna: {
     label: 'dCas9 + gRNA',
-    desc: 'dCas9 carrying a guide. It binds a specific region of DNA.',
+    desc: 'dCas9 carrying a guide. It binds to a specific region of <b>DNA</b>.',
     members: [{ kind: 'dcas9', w: 0.3, cls: 'loaded' }],
   },
 };

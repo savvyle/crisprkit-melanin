@@ -198,10 +198,10 @@ async function recheck(quiz) {
 }
 
 // ---------- hints ----------
-// After 10s with nothing happening, or 5 drops that don't connect, the two
+// After however many with nothing happening, or however many drops that don't connect, the two
 // things that go together next start to glow. A real reaction clears it.
-const IDLE_MS = 15000;
-const MISSES = 3;
+const IDLE_MS = 25000;
+const MISSES = 5;
 let lastActive = Date.now();
 let misses = 0;
 let hinted = [];
