@@ -31,12 +31,12 @@ export const TYPES = {
   },
   polymerase: {
     label: 'RNA polymerase',
-    desc: 'Reads a gene and copies it into mRNA.',
+    desc: 'An organelle that reads a gene and copies it into mRNA.',
     members: [{ kind: 'polymerase', w: 0.17 }],
   },
   ribosome: {
     label: 'ribosome',
-    desc: 'Reads mRNA and builds a protein from it.',
+    desc: 'An organelle that reads mRNA and builds a protein from it.',
     members: [{ kind: 'ribosome', w: 0.19 }],
   },
   mrna: {
@@ -46,22 +46,22 @@ export const TYPES = {
   },
   enzyme: {
     label: 'tyrosinase (inactive)',
-    desc: 'Can turn tyrosine into melanin, once it has been activated.',
+    desc: 'An enzyme that turns tyrosine into melanin, once it\'s activated.',
     members: [{ kind: 'enzyme', w: 0.3 }],
   },
   enzyme_active: {
     label: 'tyrosinase (active)',
-    desc: 'Turns tyrosine into melanin.',
+    desc: 'An enzyme that turns tyrosine into melanin.',
     members: [{ kind: 'enzyme', w: 0.3, cls: 'active' }],
   },
   cu: {
-    label: 'Cu⁺',
-    desc: 'Activates the tyrosinase enzyme.',
+    label: 'Cu⁺ ions',
+    desc: 'Copper ions. They activate the tyrosinase enzyme.',
     members: [{ kind: 'cu', w: 0.12 }],
   },
   tyrosine: {
     label: 'tyrosine',
-    desc: 'Can be turned into melanin.',
+    desc: 'A molecule that can be turned into melanin.',
     members: [{ kind: 'tyrosine', w: 0.17 }],
   },
   melanin: {
@@ -71,17 +71,17 @@ export const TYPES = {
   },
   grna: {
     label: 'gRNA',
-    desc: 'Guide RNA. Its sequence matches one spot in a gene.',
+    desc: 'Guide RNA. Its sequence can locate a specific region of DNA.',
     members: [{ kind: 'grna', w: 0.26 }],
   },
   dcas9: {
     label: 'dCas9',
-    desc: 'A Cas9 protein that can\'t cut DNA. On its own, it doesn\'t know where to go.',
+    desc: 'A protein that binds to DNA with the help of a guide RNA.',
     members: [{ kind: 'dcas9', w: 0.17 }],
   },
   dcas9_grna: {
     label: 'dCas9 + gRNA',
-    desc: 'dCas9 carrying a guide. It holds on wherever the guide matches the DNA.',
+    desc: 'dCas9 carrying a guide. It binds a specific region of DNA.',
     members: [{ kind: 'dcas9', w: 0.17, cls: 'loaded' }],
   },
 };

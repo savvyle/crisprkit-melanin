@@ -1,7 +1,7 @@
 // Pointer-event dragging for units: one code path for mouse, pen and touch.
 // Grabbing any piece of a unit drags the whole unit. A press that barely
 // moves counts as a tap (shows the description instead).
-import { stage } from './units.js';
+import { stage } from './components.js';
 import { clamp } from './util.js';
 import { tip } from './tooltip.js';
 

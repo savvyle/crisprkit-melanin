@@ -1,6 +1,6 @@
 // The two acts: what starts in the tray, where each thing lives in the tray
 // ([column, row]), the quiz asked the first time each reaction happens,
-// which reaction finishes the act, and the hint for wherever the player is.
+// and which reaction finishes the act.
 
 export const ACTS = [
   {
@@ -30,53 +30,31 @@ export const ACTS = [
         correct: 'Ribosome',
         wrong: [
           'RNA polymerase',
-          'Copper ion (Cu+)',
-          'Tyosine',
+          'Copper ion (Cu⁺)',
+          'Tyrosine',
         ],
         note: { use: ['ribosome', 'mrna'], make: ['enzyme'], text: 'The ribosome read the mRNA and built the tyrosinase enzyme.' },
       },
       activate: {
-        question: 'Why did the enzyme change?',
-        correct: 'Copper ions (Cu⁺) switched tyrosinase on.',
+        question: 'Which molecule activated the tyrosinase enzyme?',
+        correct: 'Cu⁺',
         wrong: [
-          'Tyrosine turned into melanin.',
-          'Tyrosine activated the enzyme.',
-          'The DNA created the activated enzyme.',
+          'Tyrosine',
+          'Ribosome',
+          'DNA',
         ],
-        note: { use: ['cu', 'enzyme'], make: ['enzyme+'] },
+        note: { use: ['cu', 'enzyme'], make: ['enzyme+'], text: 'Copper ions (Cu⁺) switched tyrosinase on.' },
       },
       catalyze: {
         question: 'What did active tyrosinase do?',
-        correct: 'Active tyrosinase turned tyrosine into melanin.',
+        correct: 'It turned tyrosine into melanin.',
         wrong: [
-          'Tyrosinase turned melanin into tyrosine.',
-          'Tyrosinase copied the gene into mRNA.',
-          'Tyrosinase broke the copper ions apart.',
+          'It turned melanin into tyrosine.',
+          'It copied the gene into mRNA.',
+          'It broke the copper ions apart.',
         ],
-        note: { use: ['tyrosine', 'enzyme+'], make: ['melanin'] },
+        note: { use: ['tyrosine', 'enzyme+'], make: ['melanin'], text: 'Active tyrosinase turned tyrosine into melanin.' },
       },
-    },
-    hint(g) {
-      const has = (t) => g.find(t);
-      const on = (t) => g.bench?.type === t;
-      if (!has('mrna')) {
-        return on('dna')
-          ? { text: 'The gene is on the bench. Something has to read it.', pulse: ['polymerase'] }
-          : { text: 'Everything starts with the tyrosinase gene.', pulse: ['dna'], bench: true };
-      }
-      if (!has('enzyme') && !has('enzyme_active')) {
-        return on('mrna')
-          ? { text: 'The mRNA is a message. What reads messages and builds proteins?', pulse: ['ribosome'] }
-          : { text: 'You made mRNA. Take a closer look at it on the bench.', pulse: ['mrna'], bench: true };
-      }
-      if (has('enzyme')) {
-        return on('enzyme')
-          ? { text: 'Tyrosinase isn\'t working yet. Something has to switch it on.', pulse: ['cu'] }
-          : { text: 'The new enzyme is ready. Bring it to the bench.', pulse: ['enzyme'], bench: true };
-      }
-      return on('enzyme_active')
-        ? { text: 'Active tyrosinase is ready. Give it something to work on.', pulse: ['tyrosine'] }
-        : { text: 'Bring the active enzyme back to the bench.', pulse: ['enzyme_active'], bench: true };
     },
   },
 
@@ -133,19 +111,6 @@ export const ACTS = [
         'Melanin is made, but it comes out a different color.',
       ],
       note: { use: ['ribosome', 'cu', 'tyrosine'], make: ['melanin!x'] },
-    },
-    hint(g) {
-      const has = (t) => g.find(t);
-      const on = (t) => g.bench?.type === t;
-      if (has('dna_dcas9')) {
-        return on('dna_dcas9')
-          ? { text: 'Now try to copy the gene, just like in Act 1.', pulse: ['polymerase'] }
-          : { text: 'Put the gene with dCas9 on it back on the bench.', pulse: ['dna_dcas9'], bench: true };
-      }
-      if (has('dcas9_grna')) {
-        return { text: 'dCas9 has its guide now. Bring it together with the gene.', pulse: ['dcas9_grna', 'dna'] };
-      }
-      return { text: 'dCas9 can\'t find the gene on its own. It needs a guide.', pulse: ['dcas9', 'grna'] };
     },
   },
 ];

@@ -2,10 +2,10 @@
 // unit on it either connects them (if they share a snap target) or swaps
 // them. The first time each reaction happens, a quiz asks what the player
 // saw, and the right answer goes into the notebook.
-import { Unit, stage, spot } from './units.js';
+import { Unit, stage, spot } from './components.js';
 import { attachPiece } from './drag.js';
 import { ART } from './art.js';
-import { ease, sleep, IDLE_SECONDS, MISSES_FOR_HINT } from './util.js';
+import { ease, sleep } from './util.js';
 import { askQuiz } from './quiz.js';
 import { openModal, closeModal } from './modal.js';
 import { notebook } from './notebook.js';
@@ -14,7 +14,6 @@ import { ACTS } from './acts.js';
 import { findSnap, REACTIONS } from './reactions.js';
 
 const benchEl = document.getElementById('bench');
-const hintEl = document.getElementById('hint');
 const actLabel = document.getElementById('act-label');
 
 const family = (t) => (t.startsWith('enzyme') ? 'enzyme' : t);
@@ -24,9 +23,6 @@ const game = {
   units: [],
   bench: null,
   busy: true,
-  misses: 0,
-  idleTimer: 0,
-  hinting: false,
   done: new Set(),
   finished: false,
 
@@ -100,18 +96,13 @@ function benchDrop(u, pt) {
   game.bench = u;
   cur.goHome(500);
   u.toBench();
-  game.misses++;
-  if (game.misses >= MISSES_FOR_HINT) showHint();
 }
 
 async function react(rid, mover, bench) {
   game.busy = true;
-  clearHint();
-  clearTimeout(game.idleTimer);
   tip.hide();
 
   const products = (await REACTIONS[rid](game, { mover, bench })) || [];
-  game.misses = 0;
 
   const act = game.act;
   const quiz = act.quizzes[rid];
@@ -132,7 +123,6 @@ async function react(rid, mover, bench) {
     return;
   }
   game.busy = false;
-  restartIdle();
 }
 
 async function ask(quiz) {
@@ -152,14 +142,11 @@ function loadAct(i) {
   game.busy = true;
   game.done = new Set();
   game.finished = false;
-  game.misses = 0;
-  clearHint();
   tip.hide();
-  clearTimeout(game.idleTimer);
   game.units.forEach((u) => u.remove());
   game.units = [];
   game.bench = null;
-  stage.querySelectorAll('.puff, .ring, .flyer').forEach((el) => el.remove());
+  stage.querySelectorAll('.puff, .flyer').forEach((el) => el.remove());
 
   const act = game.act;
   actLabel.textContent = `Act ${i + 1} · ${act.title}`;
@@ -174,41 +161,12 @@ function loadAct(i) {
   card.querySelector('[data-go]').addEventListener('click', () => {
     closeModal();
     game.busy = false;
-    restartIdle();
   });
-}
-
-// ---------- hints ----------
-function restartIdle() {
-  clearTimeout(game.idleTimer);
-  game.idleTimer = setTimeout(showHint, IDLE_SECONDS * 1000);
-}
-
-document.addEventListener('pointerdown', () => {
-  if (!game.busy && !game.hinting) restartIdle();
-});
-
-function showHint() {
-  if (game.hinting || game.busy) return;
-  game.hinting = true;
-  clearTimeout(game.idleTimer);
-  const h = game.act.hint(game);
-  hintEl.textContent = h.text;
-  hintEl.hidden = false;
-  game.units.filter((u) => h.pulse?.includes(u.type)).forEach((u) => u.addClass('pulse'));
-  if (h.bench) benchEl.classList.add('pulse');
-}
-
-function clearHint() {
-  game.hinting = false;
-  hintEl.hidden = true;
-  document.querySelectorAll('.pulse').forEach((el) => el.classList.remove('pulse'));
 }
 
 // ---------- end cards ----------
 function endAct() {
   game.busy = true;
-  clearTimeout(game.idleTimer);
   const pile = ART.melanin().repeat(3);
 
   if (game.actIndex === 0) {

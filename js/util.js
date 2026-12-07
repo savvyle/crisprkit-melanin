@@ -1,9 +1,6 @@
-// Shared timing helpers. ?speed=4 speeds up every animation (for testing);
-// ?idle=5 shortens the idle-hint timer.
+// Shared timing helpers. ?speed=4 speeds up every animation (for testing).
 const params = new URLSearchParams(location.search);
 export const SPEED = Number(params.get('speed')) || 1;
-export const IDLE_SECONDS = Number(params.get('idle')) || 40;
-export const MISSES_FOR_HINT = 6;
 
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));

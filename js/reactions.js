@@ -5,7 +5,7 @@
 // is dropped on the bench unit, the closest matching target wins; if the
 // bench unit has none, the dropped unit's own targets are checked. No
 // match means the dropped unit replaces the bench unit.
-import { stage, DCAS9_DX, DNA_START, DNA_END, benchScale } from './units.js';
+import { stage, DCAS9_DX, DNA_START, DNA_END, benchScale } from './components.js';
 import { ART } from './art.js';
 import { anim, ease, lerp, clamp, sleep, tween } from './util.js';
 
@@ -77,14 +77,6 @@ function fx(cls, pos, html = '') {
   el.style.top = `${pos.y * 100}%`;
   stage.appendChild(el);
   return el;
-}
-
-async function ring(pos, w) {
-  const el = fx('ring', pos);
-  el.style.width = `${w * 100}%`;
-  await anim(el, [{ transform: 'translate(-50%,-50%) scale(.6)', opacity: 1 },
-    { transform: 'translate(-50%,-50%) scale(1.5)', opacity: 0 }], 650, { easing: 'ease-out' });
-  el.remove();
 }
 
 async function puff(pos, text) {
@@ -205,7 +197,7 @@ export const REACTIONS = {
     await cu.fade(0, 200);
     g.discard(cu);
     enz.setType('enzyme_active');
-    await Promise.all([pop(enz), ring(enz.pos, 0.4)]);
+    await pop(enz);
     await g.putOnBench(enz, true);
   },
 
@@ -264,7 +256,6 @@ export const REACTIONS = {
     g.discard(c);
     dna.setType('dna_dcas9');
     await squash(dna, 'dcas9');
-    await ring(at(DCAS9_DX), 0.2);
   },
 
   // RNA polymerase runs into dCas9 and can't get past it.
