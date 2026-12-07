@@ -112,7 +112,7 @@ async function react(rid, mover, bench) {
 
   const act = game.act;
   const gene = [mover, bench].find((x) => x.type === 'dna_dcas9');
-  if (gene && act.tries) game.tried.add((gene === mover ? bench : mover).type);
+  if (gene && act.tries) game.tried += 1;
 
   game.reacting = true; // the act menu waits until the animation is over
   refreshActMenu();
@@ -136,9 +136,9 @@ async function react(rid, mover, bench) {
   }
 
   // Act 2 ends once the finishing reaction has happened and the player has
-  // tried enough different things on the bound gene.
+  // brought things to the bound gene enough times (repeats count).
   const over = act.tries
-    ? game.done.has(act.finish) && game.tried.size >= act.tries
+    ? game.done.has(act.finish) && game.tried >= act.tries
     : rid === act.finish && game.done.has(rid);
   if (over && !game.finished) {
     game.finished = true;
@@ -198,7 +198,7 @@ function snapshot(mover, bench) {
       bench: u === bench && u !== mover,
     })),
     done: [...game.done],
-    tried: [...game.tried],
+    tried: game.tried,
     prediction: game.prediction,
     notes: notebook.count(),
   };
@@ -224,7 +224,7 @@ function undo() {
     u.settle();
   }
   game.done = new Set(s.done);
-  game.tried = new Set(s.tried);
+  game.tried = s.tried;
   game.prediction = s.prediction;
   notebook.truncate(s.notes);
   refreshTools();
@@ -306,7 +306,7 @@ function goToAct(i) {
 function loadAct(i, { intro = true } = {}) {
   game.actIndex = i;
   game.history = [];
-  game.tried = new Set(); // different things brought to the bound gene
+  game.tried = 0; // times something was brought to the bound gene
   game.failed = false;
   game.prediction = null;
   game.busy = true;
