@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CRISPRkit: Melanin</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="app">
+    <div id="stage">
+      <header id="topbar">
+        <span>CRISPRkit · Melanin</span>
+        <span id="act-label"></span>
+      </header>
+      <div id="tray"></div>
+      <div id="bench"></div>
+      <div id="hint" hidden></div>
+    </div>
+
+    <div id="overlay" hidden></div>
+
+    <button id="nb-tab" aria-controls="nb-panel" aria-expanded="false">
+      <span class="badge" hidden></span>
+      <span>Notebook</span>
+    </button>
+    <div id="nb-scrim"></div>
+    <aside id="nb-panel" aria-label="Lab notebook">
+      <header class="nb-head">
+        <h2>Lab notebook</h2>
+        <button class="nb-close" aria-label="Close notebook">×</button>
+      </header>
+      <div class="nb-body"></div>
+    </aside>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
