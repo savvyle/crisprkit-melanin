@@ -92,7 +92,7 @@ export const ART = {
         <g class="b-ticks" stroke="#b9d3f1" stroke-width="3"></g>
         <path class="b-bot" stroke="#a9c9ee" stroke-width="7"/>
         <path class="b-top" stroke="#6f9fd8" stroke-width="7"/>
-        <g class="b-guide" stroke="#8fb8e6"></g>
+        <g class="b-guide" stroke="#2f5fa8"></g>
       </g>
     </svg>`;
   },
@@ -190,7 +190,7 @@ export const ART = {
     for (let x = 12; x <= 84; x += 9) t += `<line x1="${x}" y1="66" x2="${x}" y2="54"/>`;
     for (let y = 36; y <= 60; y += 7) t += `<line x1="96" y1="${y}" x2="120" y2="${y}"/>`;
     return `<svg class="art grna" viewBox="0 0 150 76">
-      <g fill="none" stroke="#8fb8e6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <g fill="none" stroke="#2f5fa8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
         ${t}<path d="M6 66 H96 V30 A12 12 0 0 1 120 30 V66 H146"/>
       </g>
     </svg>`;
@@ -205,7 +205,7 @@ export const ART = {
         <path d="M40 8 C60 2 76 18 72 34 C70 44 82 46 94 50 C108 56 108 78 96 88 C80 100 40 100 22 86 C4 72 6 46 18 30 C24 20 30 12 40 8Z" fill="#c94f43"/>
         <ellipse cx="42" cy="24" rx="10" ry="6" transform="rotate(-20 42 24)" fill="#fff" opacity=".25"/>
       </g>
-      <g class="cargo" fill="none" stroke="#a9cdf2" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <g class="cargo" fill="none" stroke="#2f5fa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M30 70 H64 V52 A8 8 0 0 1 80 52 V70 H92"/>
         <line x1="64" y1="58" x2="80" y2="58"/><line x1="64" y1="64" x2="80" y2="64"/>
       </g>
