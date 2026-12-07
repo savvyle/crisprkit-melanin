@@ -1,21 +1,56 @@
-// One overlay for intro cards, quizzes and end cards. `top: true` pins the
-// card to the top of the screen with no backdrop, so the bench stays visible.
+// One overlay for intro cards, check-ins and end cards. `top: true` drops the
+// blurred backdrop so the bench stays visible behind a check-in.
+//
+// Every pop-up gets a "Hide 5s" button: the card (and its backdrop) fade out
+// for a few seconds so the player can look at the table, then come back. A
+// small pill under the storage area counts down; tapping it brings the card
+// back early.
 const overlay = document.getElementById('overlay');
+const HIDE_SECONDS = 5;
+let stopPeek = null;
 
 export function openModal(html, { top = false } = {}) {
+  stopPeek?.();
   overlay.innerHTML = '';
   overlay.classList.toggle('top', top);
   const card = document.createElement('div');
   card.className = 'card';
-  card.innerHTML = html;
+  card.innerHTML = `<button class="peek" type="button">Hide ${HIDE_SECONDS}s</button>${html}`;
+  card.querySelector('.peek').addEventListener('click', peek);
   overlay.appendChild(card);
   overlay.hidden = false;
   return card;
 }
 
 export function closeModal() {
+  stopPeek?.();
   overlay.hidden = true;
   overlay.innerHTML = '';
 }
 
 export const modalOpen = () => !overlay.hidden;
+
+function peek() {
+  const pill = document.createElement('button');
+  pill.type = 'button';
+  pill.className = 'peek-pill';
+  overlay.appendChild(pill);
+  overlay.classList.add('peeking');
+
+  let left = HIDE_SECONDS;
+  const render = () => { pill.textContent = `Back in ${left}s · show now`; };
+  render();
+  const tick = setInterval(() => {
+    left -= 1;
+    if (left <= 0) stopPeek();
+    else render();
+  }, 1000);
+
+  stopPeek = () => {
+    clearInterval(tick);
+    pill.remove();
+    overlay.classList.remove('peeking');
+    stopPeek = null;
+  };
+  pill.addEventListener('click', () => stopPeek?.());
+}

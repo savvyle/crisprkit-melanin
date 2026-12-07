@@ -174,11 +174,13 @@ button { font-family: inherit; }
   box-shadow: 0 10px 30px rgba(60, 40, 20, .18);
   transition: opacity .25s ease, transform .25s ease;
 }
-#overlay.top .card.quiz-card.peeking { opacity: 0; transform: translateY(-8px); pointer-events: none; }
 .quiz { display: flex; flex-direction: column; width: 100%; padding: 12px 14px 12px; min-height: 0; }
-.quiz-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
-.quiz-head .eyebrow { margin: 0; }
-.peek {
+/* Hide 5s: on every pop-up */
+.card { position: relative; }
+.card > .peek {
+  position: absolute;
+  top: 14px;
+  right: 14px;
   border: none;
   background: #efe9de;
   color: var(--ink);
@@ -188,6 +190,11 @@ button { font-family: inherit; }
   border-radius: 999px;
   cursor: pointer;
 }
+#overlay { transition: background .25s ease; }
+#overlay .card { transition: opacity .25s ease, transform .25s ease; }
+#overlay.peeking { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; pointer-events: none; }
+#overlay.peeking .card { opacity: 0; transform: translateY(-8px); pointer-events: none; }
+.quiz .eyebrow { margin-bottom: 4px; }
 .quiz h2 { font-size: 17px !important; line-height: 1.25; margin: 0 0 8px !important; }
 .quiz .options { gap: 6px; }
 .quiz .option { padding: 7px 12px; font-size: 14px; }
@@ -195,7 +202,7 @@ button { font-family: inherit; }
 .quiz-foot { display: flex; justify-content: flex-end; padding-top: 8px; }
 .quiz-foot .btn { padding: 9px 22px; }
 .quiz-foot .btn:disabled { opacity: .35; cursor: default; }
-.quiz-pill {
+.peek-pill {
   position: absolute;
   top: 48%; /* just under the storage tray */
   left: 50%;

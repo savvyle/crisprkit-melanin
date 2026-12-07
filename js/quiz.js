@@ -1,20 +1,14 @@
-// Check-in quiz. Sits exactly over the storage tray so the bench stays
-// visible. The player picks an answer, presses Check, and once it's right,
-// presses Next. "Hide 5s" tucks the quiz away for a few seconds so the
-// player can look at the storage tray, then it comes back.
+// Check-in quiz, centered with no backdrop so the bench stays visible. The
+// player picks an answer, presses Check, and once it's right, presses Next.
+// (Hide 5s comes with every pop-up; see modal.js.)
 import { openModal, closeModal } from './modal.js';
 import { anim, shuffle } from './util.js';
-
-const HIDE_SECONDS = 5;
 
 export function askQuiz({ question, correct, wrong }) {
   return new Promise((resolve) => {
     const card = openModal(`
       <div class="quiz">
-        <div class="quiz-head">
-          <p class="eyebrow">Check-in</p>
-          <button class="peek" type="button">Hide ${HIDE_SECONDS}s</button>
-        </div>
+        <p class="eyebrow">Check-in</p>
         <h2>${question}</h2>
         <div class="options"></div>
         <div class="quiz-foot">
@@ -68,33 +62,6 @@ export function askQuiz({ question, correct, wrong }) {
           { transform: 'translateX(0)' },
         ], 320);
       }
-    });
-
-    // Hide the quiz for a few seconds. A small pill counts down; tapping it
-    // brings the quiz back early.
-    const peekBtn = card.querySelector('.peek');
-    peekBtn.addEventListener('click', () => {
-      const overlay = card.parentElement;
-      const pill = document.createElement('button');
-      pill.type = 'button';
-      pill.className = 'quiz-pill';
-      overlay.appendChild(pill);
-      card.classList.add('peeking');
-
-      let left = HIDE_SECONDS;
-      const render = () => { pill.textContent = `Check-in returns in ${left}s · show now`; };
-      render();
-      const tick = setInterval(() => {
-        left -= 1;
-        if (left <= 0) back();
-        else render();
-      }, 1000);
-      function back() {
-        clearInterval(tick);
-        pill.remove();
-        card.classList.remove('peeking');
-      }
-      pill.addEventListener('click', back);
     });
   });
 }
