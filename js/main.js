@@ -22,7 +22,11 @@ const game = {
   actIndex: 0,
   units: [],
   bench: null,
-  busy: true,
+  _busy: true,
+  get busy() { return this._busy; },
+  set busy(v) { this._busy = v; refreshTools(); },
+  history: [], // snapshots taken before each reaction (for Undo)
+  notesAtStart: 0, // notebook entries before this act began (for Restart)
   done: new Set(),
   finished: false,
 
@@ -99,6 +103,7 @@ function benchDrop(u, pt) {
 }
 
 async function react(rid, mover, bench) {
+  game.history.push(snapshot(mover, bench));
   game.busy = true;
   tip.hide();
 
@@ -113,6 +118,12 @@ async function react(rid, mover, bench) {
     if (act.predict?.after === rid) await predict(act.predict);
   }
   for (const p of products) await game.takeBench(p);
+
+  if (act.failOn === rid) {
+    await sleep(300);
+    failAct();
+    return;
+  }
 
   if (rid === act.finish && game.done.has(rid) && !game.finished) {
     game.finished = true;
@@ -152,21 +163,95 @@ async function recheck(quiz) {
   note({ use: quiz.note?.use, make: quiz.note?.make, text: `${quiz.correct} ${verdict}` });
 }
 
-// ---------- acts ----------
-function loadAct(i) {
-  game.actIndex = i;
-  game.busy = true;
-  game.done = new Set();
-  game.finished = false;
+// ---------- undo / restart (Act 2) ----------
+const tools = document.getElementById('act-tools');
+const undoBtn = tools.querySelector('[data-undo]');
+const restartBtn = tools.querySelector('[data-restart]');
+
+function refreshTools() {
+  tools.hidden = !game.act?.tools;
+  undoBtn.disabled = game.busy || !game.history?.length;
+  restartBtn.disabled = game.busy;
+}
+
+// Everything needed to put the table back as it was. `mover` was in the
+// player's hand when the reaction started, so it goes back to storage.
+function snapshot(mover, bench) {
+  return {
+    units: game.units.map((u) => ({
+      type: u.type, count: u.count, home: { ...u.home },
+      bench: u === bench && u !== mover,
+    })),
+    done: [...game.done],
+    prediction: game.prediction,
+    notes: notebook.count(),
+  };
+}
+
+function clearTable() {
   tip.hide();
   game.units.forEach((u) => u.remove());
   game.units = [];
   game.bench = null;
   stage.querySelectorAll('.puff, .flyer').forEach((el) => el.remove());
+}
+
+function undo() {
+  const s = game.history.pop();
+  if (!s || game.busy) return;
+  clearTable();
+  for (const d of s.units) {
+    const u = game.makeUnit(d.type);
+    u.home = d.home;
+    if (d.count) u.setCount(d.count);
+    if (d.bench) { u.at = 'bench'; game.bench = u; u.setZ(8); }
+    u.settle();
+  }
+  game.done = new Set(s.done);
+  game.prediction = s.prediction;
+  notebook.truncate(s.notes);
+  refreshTools();
+}
+
+function restart() {
+  if (game.busy && !game.failed) return;
+  closeModal();
+  notebook.truncate(game.notesAtStart);
+  loadAct(game.actIndex, { intro: false });
+}
+
+undoBtn.addEventListener('click', undo);
+restartBtn.addEventListener('click', restart);
+
+// Act 2: the player made melanin, so the gene wasn't blocked.
+function failAct() {
+  game.failed = true;
+  game.busy = true;
+  const card = openModal(`
+    <p class="eyebrow">Act 2 · Try again</p>
+    <h2>Melanin was still made</h2>
+    <div class="pile">${ART.melanin()}</div>
+    <p>You didn't block melanin production. The tyrosinase gene was copied into mRNA, so the cell built the enzyme and made melanin. Restart and stop the gene from being copied.</p>
+    <div class="actions"><button class="btn primary" data-restart>Restart Act 2</button></div>`);
+  card.querySelector('[data-restart]').addEventListener('click', restart);
+}
+
+// ---------- acts ----------
+function loadAct(i, { intro = true } = {}) {
+  game.actIndex = i;
+  game.history = [];
+  game.failed = false;
+  game.prediction = null;
+  game.busy = true;
+  game.done = new Set();
+  game.finished = false;
+  clearTable();
 
   const act = game.act;
   actLabel.textContent = `Act ${i + 1} · ${act.title}`;
   act.start.forEach((type) => game.makeUnit(type));
+  game.notesAtStart = notebook.count();
+  if (!intro) { game.busy = false; return; }
 
   const card = openModal(`
     <p class="eyebrow">CRISPRkit · Act ${i + 1}</p>

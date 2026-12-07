@@ -76,6 +76,18 @@ export const notebook = {
     ], { duration: 600, easing: 'ease-in-out' });
   },
 
+  count: () => body.querySelectorAll('li').length,
+
+  // Remove entries until only the first `n` are left (used by Undo/Restart).
+  truncate(n) {
+    const items = [...body.querySelectorAll('li')];
+    items.slice(n).forEach((li) => li.remove());
+    body.querySelectorAll('section').forEach((s) => { if (!s.querySelector('li')) s.remove(); });
+    if (!body.querySelector('li')) body.innerHTML = EMPTY;
+    unread = Math.max(0, unread - Math.max(0, items.length - n));
+    renderBadge();
+  },
+
   reset() {
     body.innerHTML = EMPTY;
     unread = 0;

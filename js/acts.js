@@ -61,7 +61,7 @@ export const ACTS = [
   {
     id: 'act2',
     title: 'Blocking with dCas9',
-    intro: 'dCas9 is a Cas9 protein that has been changed so it can\'t cut DNA. Can you stop this cell from making melanin, without cutting the gene?',
+    intro: 'Can you stop this cell from making melanin?',
     start: ['dna', 'grna', 'dcas9', 'polymerase', 'ribosome', 'cu', 'tyrosine'],
     home: {
       dna: [0, 0], grna: [1, 0], dcas9: [2, 0], dcas9_grna: [2, 0],
@@ -73,6 +73,8 @@ export const ACTS = [
       melanin: [1, 3],
     },
     finish: 'block',
+    failOn: 'catalyze', // making melanin here means the gene wasn't blocked
+    tools: true, // show Undo / Restart
     quizzes: {
       // No check-in here, just a notebook entry.
       load: {
@@ -80,11 +82,11 @@ export const ACTS = [
       },
       bind: {
         question: 'What did dCas9 just do to the gene?',
-        correct: 'dCas9 found its matching sequence and held on.',
+        correct: 'It found its matching sequence and held on.',
         wrong: [
-          'dCas9 cut the tyrosinase gene in half.',
-          'dCas9 copied the gene into mRNA.',
-          'dCas9 deleted the tyrosinase gene.',
+          'It cut the tyrosinase gene in half.',
+          'It copied the gene into mRNA.',
+          'It deleted the tyrosinase gene.',
         ],
         note: { use: ['dcas9+', 'dna'], make: ['dna_dcas9'], text: 'dCas9 found its matching sequence and held on.' },
       },
@@ -108,7 +110,7 @@ export const ACTS = [
       correct: 'No melanin is made: no mRNA means no tyrosinase enzyme.',
       wrong: [
         'More melanin is made, because dCas9 speeds up the gene.',
-        'Melanin is still made, because tyrosine is still there.',
+        'Melanin is made, because tyrosine is still there.',
         'Melanin is made, but it comes out a different color.',
       ],
       note: { use: ['ribosome', 'cu', 'tyrosine'], make: ['melanin!x'] },

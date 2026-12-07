@@ -296,6 +296,21 @@ button { font-family: inherit; }
 .btn.primary { background: var(--ink); color: #fdf9f1; }
 .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
 
+/* Undo / Restart, bottom left (the notebook tab is bottom right). */
+#act-tools { position: absolute; left: 14px; bottom: 18px; z-index: 60; display: flex; gap: 8px; }
+#act-tools[hidden] { display: none; }
+.tool {
+  border: none;
+  border-radius: 999px;
+  padding: 9px 16px;
+  background: #e6e0d4;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tool:disabled { opacity: .4; cursor: default; }
+
 .pile { display: flex; justify-content: center; gap: 8px; margin: 4px 0 18px; }
 .pile svg { width: 30px; height: 30px; }
 
