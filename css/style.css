@@ -510,6 +510,8 @@ button { font-family: inherit; }
   color: var(--red);
   margin: 18px 0 6px;
 }
+/* Space and a divider between acts. */
+.nb-body section + section { margin-top: 30px; padding-top: 8px; border-top: 2px solid #ece3d2; }
 .nb-body ol { margin: 0; padding: 0; list-style: none; counter-reset: step; }
 .nb-body li { counter-increment: step; position: relative; padding: 8px 0 12px; }
 .nb-body li + li { border-top: 1.5px dashed #ece3d2; }
