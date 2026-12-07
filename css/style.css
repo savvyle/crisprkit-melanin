@@ -312,7 +312,7 @@ button { font-family: inherit; }
 }
 #tip[hidden] { display: none; }
 #tip .tip-title { display: block; font-size: 13px; font-weight: 700; margin-bottom: 2px; color: #f6c9a8; }
-#tip span b { font-weight: 800; } /* <b>…</b> inside a description */
+#tip span b { font-weight: 800; color: #f6c9a8; } /* <b>…</b> inside a description: same pink as the name */
 
 .card {
   width: min(88%, 400px);
