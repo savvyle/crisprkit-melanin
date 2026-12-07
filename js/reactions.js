@@ -280,6 +280,15 @@ export const REACTIONS = {
     await squash(dna, 'dcas9');
   },
 
+  // Something that doesn't work on DNA is brought to the bound gene:
+  // it bumps up against it, nothing happens, and it goes back.
+  async nothing(g, { mover, bench }) {
+    const { base: dna, helper: h } = await roles(g, mover, bench, 'dna_dcas9');
+    await h.moveTo(dna.toStage(P(-0.3, -0.02)), h.scale, 450, ease.out);
+    await Promise.all([wobble(h), puff(h.pos, '?')]);
+    await helperHome(h);
+  },
+
   // RNA polymerase runs into dCas9 and can't get past it.
   async block(g, { mover, bench }) {
     const { base: dna, helper: pol } = await roles(g, mover, bench, 'dna_dcas9');

@@ -91,7 +91,10 @@ function benchDrop(u, pt) {
     u.toBench();
     return;
   }
-  const rid = findSnap(u, cur, pt);
+  // In acts that count tries, anything brought to the bound gene gets a
+  // turn with it instead of just taking its place.
+  const tryOnGene = game.act.tries && [u.type, cur.type].includes('dna_dcas9');
+  const rid = findSnap(u, cur, pt) || (tryOnGene ? 'nothing' : null);
   if (rid) {
     react(rid, u, cur);
     return;
@@ -107,13 +110,16 @@ async function react(rid, mover, bench) {
   game.busy = true;
   tip.hide();
 
+  const act = game.act;
+  const gene = [mover, bench].find((x) => x.type === 'dna_dcas9');
+  if (gene && act.tries) game.tried.add((gene === mover ? bench : mover).type);
+
   game.reacting = true; // the act menu waits until the animation is over
   refreshActMenu();
   const products = (await REACTIONS[rid](game, { mover, bench })) || [];
   game.reacting = false;
   refreshActMenu();
 
-  const act = game.act;
   const quiz = act.quizzes[rid];
   if (quiz && !game.done.has(rid)) {
     game.done.add(rid);
@@ -129,7 +135,12 @@ async function react(rid, mover, bench) {
     return;
   }
 
-  if (rid === act.finish && game.done.has(rid) && !game.finished) {
+  // Act 2 ends once the finishing reaction has happened and the player has
+  // tried enough different things on the bound gene.
+  const over = act.tries
+    ? game.done.has(act.finish) && game.tried.size >= act.tries
+    : rid === act.finish && game.done.has(rid);
+  if (over && !game.finished) {
     game.finished = true;
     if (act.predict) {
       await sleep(200);
@@ -187,6 +198,7 @@ function snapshot(mover, bench) {
       bench: u === bench && u !== mover,
     })),
     done: [...game.done],
+    tried: [...game.tried],
     prediction: game.prediction,
     notes: notebook.count(),
   };
@@ -212,6 +224,7 @@ function undo() {
     u.settle();
   }
   game.done = new Set(s.done);
+  game.tried = new Set(s.tried);
   game.prediction = s.prediction;
   notebook.truncate(s.notes);
   refreshTools();
@@ -233,8 +246,8 @@ function failAct() {
   game.busy = true;
   const card = openModal(`
     <p class="eyebrow">Act 2 · Try again</p>
-    <h2>Melanin was still made</h2>
-    <p>You didn't block melanin production. The tyrosinase gene was copied into mRNA, so the cell built the enzyme and made melanin. Restart and stop the gene from being copied.</p>
+    <h2>Melanin was made</h2>
+    <p>You didn't block melanin production. The tyrosinase gene was copied into mRNA, and the cell had everything it needed to make melanin.</p>
     <div class="actions"><button class="btn primary" data-restart>Restart Act 2</button></div>`);
   card.querySelector('[data-restart]').addEventListener('click', restart);
 }
@@ -293,6 +306,7 @@ function goToAct(i) {
 function loadAct(i, { intro = true } = {}) {
   game.actIndex = i;
   game.history = [];
+  game.tried = new Set(); // different things brought to the bound gene
   game.failed = false;
   game.prediction = null;
   game.busy = true;

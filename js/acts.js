@@ -73,6 +73,7 @@ export const ACTS = [
       melanin: [1, 3],
     },
     finish: 'block',
+    tries: 3, // ...and 3 different things tried on the bound gene before it ends
     failOn: 'catalyze', // making melanin here means the gene wasn't blocked
     tools: true, // show Undo / Restart
     quizzes: {
